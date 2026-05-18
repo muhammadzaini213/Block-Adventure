@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53a1b9e3fba7fdf2bbaabb812f428750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  normalImage: {fileID: 0}
+  normalImage: {fileID: 5590288234507549798}
   normalSprites:
   - {fileID: 21300000, guid: 55e45ed4f26c84e809c1bfe1959738a6, type: 3}
   - {fileID: 21300000, guid: 0623dc427efa4583aa5bc65edcd536d1, type: 3}

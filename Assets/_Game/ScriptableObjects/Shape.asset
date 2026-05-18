@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   columns: 3
   rows: 3
-  gridStates: 000000000101000100
+  gridStates: 000000000101000000
