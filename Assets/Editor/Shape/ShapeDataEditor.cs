@@ -104,7 +104,7 @@ public class ShapeDataEditor : Editor
                 SerializedProperty cellProp = gridStatesProp.GetArrayElementAtIndex(index);
 
                 Color originalColor = GUI.backgroundColor;
-                GUI.backgroundColor = cellProp.boolValue ? Color.white : new Color(0.3f, 0.3f, 0.3f);
+                GUI.backgroundColor = cellProp.boolValue ? Color.white : new Color(0.8f, 0.3f, 0.3f); // red
 
                 if (GUILayout.Button("", GUILayout.Width(cellSize), GUILayout.Height(cellSize)))
                 {
