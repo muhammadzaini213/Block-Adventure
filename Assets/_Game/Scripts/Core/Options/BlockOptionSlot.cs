@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(RectTransform))]
-public class BlockOptions : MonoBehaviour
+public class BlockOptionSlot : MonoBehaviour
 {
     // ============ VARIABLES ============
 

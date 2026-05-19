@@ -160,6 +160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4187867407913604595}
   - component: {fileID: 7604468348232021478}
+  - component: {fileID: -7910772576322114172}
   m_Layer: 5
   m_Name: Shape
   m_TagString: Untagged
@@ -201,4 +202,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiPrefab: {fileID: 5436919776708397862, guid: 3a56a0901f9fd9fe790140f2febb7c01, type: 3}
-  mainGridReference: {fileID: 0}
+  shapeData: {fileID: 0}
+--- !u!114 &-7910772576322114172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8565872658723022453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 700c5083854788ce1976c019cb57eb4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetCanvas: {fileID: 0}

@@ -192,6 +192,7 @@ GameObject:
   - component: {fileID: 367012609}
   - component: {fileID: 367012608}
   - component: {fileID: 367012610}
+  - component: {fileID: 367012611}
   m_Layer: 5
   m_Name: BlockOptions
   m_TagString: Untagged
@@ -285,6 +286,21 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &367012611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367012606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7eb199cfa8f6afdaf18abf8afb3d47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blockOptions:
+  - {fileID: 11400000, guid: 6283c0075847eb3aaad21808b31b716c, type: 2}
+  shapePrefab: {fileID: 8565872658723022453, guid: e9b501ce4709a03ca82dc83c15582315, type: 3}
 --- !u!1 &687215534
 GameObject:
   m_ObjectHideFlags: 0
@@ -775,10 +791,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -863,10 +879,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1759438546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 75.193115, y: -910.31274}
-  m_SizeDelta: {x: -150.3862, y: -1820.6256}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -884.80695, y: 930.68713}
+  m_SizeDelta: {x: 1769.6138, y: 1862.3745}
   m_Pivot: {x: 0.000000039115548, y: 0.99999994}
 --- !u!114 &2020850860
 MonoBehaviour:
