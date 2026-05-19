@@ -50,10 +50,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53a1b9e3fba7fdf2bbaabb812f428750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  normalImage: {fileID: 0}
-  normalSprites:
-  - {fileID: 21300000, guid: 55e45ed4f26c84e809c1bfe1959738a6, type: 3}
-  - {fileID: 21300000, guid: 0623dc427efa4583aa5bc65edcd536d1, type: 3}
+  normalImage: {fileID: 5590288234507549798}
+  emptyBackgroundSprite: {fileID: 21300000, guid: 55e45ed4f26c84e809c1bfe1959738a6, type: 3}
+  hoverSprite: {fileID: 21300000, guid: 33230705d4486cdcabfb18d423e0b0a4, type: 3}
+  occupiedBlockSprite: {fileID: 21300000, guid: ab5037d0583c2c5c1b85b130ab0a3227, type: 3}
 --- !u!222 &5596553641635029504
 CanvasRenderer:
   m_ObjectHideFlags: 0
