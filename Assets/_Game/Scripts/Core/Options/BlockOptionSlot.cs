@@ -4,10 +4,7 @@ using UnityEngine;
 public class BlockOptionSlot : MonoBehaviour
 {
     // ============ VARIABLES ============
-
-    [Header("Container Settings")]
-    [Tooltip("The Shape component currently held inside this options container slot.")]
-    [SerializeField] private Shape containedShape;
+    private Shape containedShape;
 
     // ============ UNITY EVENTS ============
 

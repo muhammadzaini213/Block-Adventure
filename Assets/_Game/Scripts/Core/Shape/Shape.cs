@@ -63,15 +63,9 @@ public class Shape : MonoBehaviour
     {
         ClearGeneratedObjects();
 
-        if (uiPrefab == null)
+        if (uiPrefab == null || shapeData == null)
         {
-            Debug.LogWarning("Shape: UI Prefab (ShapeSquare) is missing!");
-            return;
-        }
-
-        if (shapeData == null)
-        {
-            Debug.LogWarning("Shape: ShapeData is missing!");
+            Debug.LogWarning("Shape: Missing uiPrefab or shapeData configuration!");
             return;
         }
 
@@ -89,22 +83,45 @@ public class Shape : MonoBehaviour
             }
         }
 
-        int totalColumns = shapeData.Columns; 
-        int totalRows = shapeData.Rows;
+        int minCol = int.MaxValue;
+        int maxCol = int.MinValue;
+        int minRow = int.MaxValue;
+        int maxRow = int.MinValue;
+        bool hasActiveCells = false;
+
+        for (int r = 0; r < shapeData.Rows; r++)
+        {
+            for (int c = 0; c < shapeData.Columns; c++)
+            {
+                if (shapeData.GetCellState(c, r))
+                {
+                    if (c < minCol) minCol = c;
+                    if (c > maxCol) maxCol = c;
+                    if (r < minRow) minRow = r;
+                    if (r > maxRow) maxRow = r;
+                    hasActiveCells = true;
+                }
+            }
+        }
+
+        if (!hasActiveCells) return;
+
+        int activeColumns = (maxCol - minCol) + 1;
+        int activeRows = (maxRow - minRow) + 1;
 
         float stepX = finalCellSize.x + spacingOffset;
         float stepY = finalCellSize.y + spacingOffset;
 
-        float totalShapeWidth = (totalColumns * finalCellSize.x) + ((totalColumns - 1) * spacingOffset);
-        float totalShapeHeight = (totalRows * finalCellSize.y) + ((totalRows - 1) * spacingOffset);
-        parentRect.sizeDelta = new Vector2(totalShapeWidth, totalShapeHeight);
+        float totalActiveWidth = (activeColumns * finalCellSize.x) + ((activeColumns - 1) * spacingOffset);
+        float totalActiveHeight = (activeRows * finalCellSize.y) + ((activeRows - 1) * spacingOffset);
+        parentRect.sizeDelta = new Vector2(totalActiveWidth, totalActiveHeight);
 
-        float pivotOffsetX = finalCellSize.x * 0.5f;
-        float pivotOffsetY = finalCellSize.y * 0.5f;
+        float centerOffsetX = (minCol + maxCol) * 0.5f * stepX;
+        float centerOffsetY = (minRow + maxRow) * 0.5f * stepY;
 
-        for (int r = 0; r < totalRows; r++)
+        for (int r = 0; r < shapeData.Rows; r++)
         {
-            for (int c = 0; c < totalColumns; c++)
+            for (int c = 0; c < shapeData.Columns; c++)
             {
                 if (shapeData.GetCellState(c, r)) 
                 {
@@ -114,13 +131,13 @@ public class Shape : MonoBehaviour
                     RectTransform childRect = spawnedUI.GetComponent<RectTransform>();
                     if (childRect != null)
                     {
-                        childRect.anchorMin = new Vector2(0f, 1f);
-                        childRect.anchorMax = new Vector2(0f, 1f);
+                        childRect.anchorMin = new Vector2(0.5f, 0.5f);
+                        childRect.anchorMax = new Vector2(0.5f, 0.5f);
                         childRect.pivot = new Vector2(0.5f, 0.5f);
                         childRect.sizeDelta = finalCellSize;
 
-                        float posX = (c * stepX) + pivotOffsetX;
-                        float posY = (-r * stepY) - pivotOffsetY;
+                        float posX = (c * stepX) - centerOffsetX;
+                        float posY = -(r * stepY) + centerOffsetY;
                         childRect.anchoredPosition = new Vector2(posX, posY);
                     }
                 }

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,16 +6,23 @@ public class GridSquare : MonoBehaviour
     // ============ VARIABLES ============
 
     [Header("Visual Components")]
-    [Tooltip("The Image component on this square that displays the background sprite.")]
+    [Tooltip("The Image component on this square that displays the active sprite layout.")]
     [SerializeField] private Image normalImage;
 
-    [Tooltip("List of sprites used for alternating square patterns (e.g., Index 0 for light, Index 1 for dark).")]
-    [SerializeField] private List<Sprite> normalSprites;
+    [Header("Sprite States")]
+    [Tooltip("The default texture sprite used when this grid cell slot is empty.")]
+    [SerializeField] private Sprite emptyBackgroundSprite;
+
+    [Tooltip("The preview texture sprite used when a shape is hovering over this slot.")]
+    [SerializeField] private Sprite hoverSprite;
+
+    [Tooltip("The graphic texture sprite swapped in when a block is successfully placed here.")]
+    [SerializeField] private Sprite occupiedBlockSprite;
 
     // ============ PUBLIC PROPERTIES ============
 
     public Image NormalImage => normalImage;
-    public IReadOnlyList<Sprite> NormalSprites => normalSprites;
+    public bool IsOccupied { get; private set; }
 
     // ============ UNITY EVENTS ============
 
@@ -35,13 +40,12 @@ public class GridSquare : MonoBehaviour
             return;
         }
 
-        if (normalSprites == null || normalSprites.Count < 2)
+        if (emptyBackgroundSprite != null)
         {
-            Debug.LogError($"GridSquare: Please assign at least 2 sprites to the Normal Sprites list on {gameObject.name}!", this);
-            return;
+            normalImage.sprite = emptyBackgroundSprite;
         }
 
-        normalImage.sprite = setFirstImage ? normalSprites[0] : normalSprites[1];
+        normalImage.color = setFirstImage ? new Color(1f, 1f, 1f, 1f) : new Color(0.9f, 0.9f, 0.9f, 1f);
     }
 
     public void SetSquareSize(Vector2 size, float scale)
@@ -52,6 +56,60 @@ public class GridSquare : MonoBehaviour
         {
             rectTransform.sizeDelta = size;
             rectTransform.localScale = new Vector3(scale, scale, scale);
+        }
+    }
+
+    public void UpdateHoverState(Color hoverColor)
+    {
+        if (IsOccupied || normalImage == null) return;
+
+        normalImage.color = hoverColor;
+        
+        if (hoverSprite != null)
+        {
+            normalImage.sprite = hoverSprite;
+        }
+    }
+
+    public void RevertHoverState()
+    {
+        if (IsOccupied || normalImage == null) return;
+
+        normalImage.color = Color.white;
+        
+        if (emptyBackgroundSprite != null)
+        {
+            normalImage.sprite = emptyBackgroundSprite;
+        }
+    }
+
+    public void PlaceShapeBlock()
+    {
+        IsOccupied = true;
+        
+        if (normalImage != null)
+        {
+            normalImage.color = Color.white;
+            if (occupiedBlockSprite != null)
+            {
+                normalImage.sprite = occupiedBlockSprite;
+            }
+        }
+        
+        Debug.Log($"[GridSquare] [{gameObject.name}] Sprite updated to occupied texture asset.");
+    }
+
+    public void ClearOccupiedState()
+    {
+        IsOccupied = false;
+        
+        if (normalImage != null)
+        {
+            normalImage.color = Color.white;
+            if (emptyBackgroundSprite != null)
+            {
+                normalImage.sprite = emptyBackgroundSprite;
+            }
         }
     }
 }
