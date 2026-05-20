@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4301162198086917612}
   - component: {fileID: 7081259423067035482}
   - component: {fileID: 7467136665517181017}
+  - component: {fileID: 964500870593458075}
   m_Layer: 5
   m_Name: HighScore
   m_TagString: Untagged
@@ -78,6 +79,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &964500870593458075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778387051949331770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83030c2b0eb6f3bd1932ec8ab4563b17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  highScoreText: {fileID: 2064436832962433198}
 --- !u!1 &2053953007807745624
 GameObject:
   m_ObjectHideFlags: 0
@@ -319,7 +333,7 @@ GameObject:
   - component: {fileID: 6615306893270733148}
   - component: {fileID: 6588760571640544426}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -785,7 +799,7 @@ GameObject:
   - component: {fileID: 6281445499595653555}
   - component: {fileID: 2064436832962433198}
   m_Layer: 5
-  m_Name: Text (TMP) (1)
+  m_Name: High Score Amount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
