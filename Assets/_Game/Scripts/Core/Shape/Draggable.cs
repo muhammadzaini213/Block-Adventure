@@ -51,7 +51,6 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndD
     public void OnEndDrag(PointerEventData eventData)
     {
         IsDragging = false;
-        grid.RunLineCheck();
         Debug.Log($"[Draggable] [{gameObject.name}] Was dropped at screen position {eventData.position}");
     }
 }

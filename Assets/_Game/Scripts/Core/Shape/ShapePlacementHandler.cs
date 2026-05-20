@@ -20,7 +20,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     private List<GridSquare> highlightedSquares = new List<GridSquare>();
     private Image[] childImages;
     private ScoreManager scoreManager;
-    private GameOverChecker gameOverChecker;
+    private GridCompleteChecker gridChecker;
 
     // ============ STRUCTS ============
 
@@ -40,7 +40,12 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
 
         targetGrid = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<Grid>();
         scoreManager = Object.FindFirstObjectByType<ScoreManager>();
-        gameOverChecker = Object.FindFirstObjectByType<GameOverChecker>();
+
+        gridChecker = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<GridCompleteChecker>();
+        if (gridChecker == null)
+        {
+            Debug.LogWarning("Cant find GridCompleteChecker reference for Shape. Make sure there's a GameObject with tag 'Grid' and a GridCompleteChecker component in the scene.");
+        }
     }
 
     // ============ INTERACTIVE UI LOGIC ============
@@ -93,7 +98,12 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
                 if (manager != null && parentSlot != null)
                 {
                     manager.OnShapePlacedSuccessfully(parentSlot);
-                    gameOverChecker?.RunGameOverCheck();
+
+                    gridChecker.RunLineCheck(onClearCompleted: () =>
+                    {
+                        GameOverChecker gameOverChecker = Object.FindFirstObjectByType<GameOverChecker>();
+                        gameOverChecker?.RunGameOverCheck();
+                    });
                 }
 
                 Destroy(gameObject);
