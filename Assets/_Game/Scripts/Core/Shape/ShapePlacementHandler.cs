@@ -20,6 +20,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     private List<GridSquare> highlightedSquares = new List<GridSquare>();
     private Image[] childImages;
     private ScoreManager scoreManager;
+    private GameOverChecker gameOverChecker;
 
     // ============ STRUCTS ============
 
@@ -39,6 +40,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
 
         targetGrid = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<Grid>();
         scoreManager = Object.FindFirstObjectByType<ScoreManager>();
+        gameOverChecker = Object.FindFirstObjectByType<GameOverChecker>();
     }
 
     // ============ INTERACTIVE UI LOGIC ============
@@ -91,6 +93,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
                 if (manager != null && parentSlot != null)
                 {
                     manager.OnShapePlacedSuccessfully(parentSlot);
+                    gameOverChecker?.RunGameOverCheck();
                 }
 
                 Destroy(gameObject);
