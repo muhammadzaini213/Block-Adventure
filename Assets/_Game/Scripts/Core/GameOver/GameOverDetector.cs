@@ -12,7 +12,6 @@ public class GameOverDetector
         List<Vector2Int> activeCells = GetActiveCells(shapeData);
         if (activeCells.Count == 0) return false;
 
-        // Hitung offset center shape, sama persis dengan logika di ShapePlacementHandler.
         int minCol = int.MaxValue, maxCol = int.MinValue;
         int minRow = int.MaxValue, maxRow = int.MinValue;
 
@@ -24,16 +23,18 @@ public class GameOverDetector
             if (cell.y > maxRow) maxRow = cell.y;
         }
 
-        int centerColOffset = Mathf.RoundToInt((minCol + maxCol) * 0.5f) - minCol;
-        int centerRowOffset = Mathf.RoundToInt((minRow + maxRow) * 0.5f) - minRow;
+        int shapeWidth = (maxCol - minCol) + 1;
+        int shapeHeight = (maxRow - minRow) + 1;
 
-        // Coba setiap cell grid sebagai anchor, lalu simulasikan placement-nya.
-        for (int anchorRow = 0; anchorRow < grid.Rows; anchorRow++)
+        // Iterasi semua kemungkinan posisi top-left yang muat di dalam grid,
+        // tanpa melibatkan center offset sama sekali sehingga tidak ada rounding ambiguity.
+        for (int startRow = 0; startRow <= grid.Rows - shapeHeight; startRow++)
         {
-            for (int anchorCol = 0; anchorCol < grid.Columns; anchorCol++)
+            for (int startCol = 0; startCol <= grid.Columns - shapeWidth; startCol++)
             {
-                if (CanPlaceAtAnchor(grid, activeCells, minCol, minRow, centerColOffset, centerRowOffset, anchorCol, anchorRow))
+                if (CanPlaceAtTopLeft(grid, activeCells, minCol, minRow, startCol, startRow))
                 {
+                    Debug.Log($"[GameOverDetector] '{shapeData.name}' fits at topLeft row={startRow} col={startCol}");
                     return true;
                 }
             }
@@ -42,9 +43,28 @@ public class GameOverDetector
         return false;
     }
 
+    private bool CanPlaceAtTopLeft(Grid grid, List<Vector2Int> activeCells, int minCol, int minRow, int startCol, int startRow)
+    {
+        foreach (Vector2Int cell in activeCells)
+        {
+            int targetCol = startCol + (cell.x - minCol);
+            int targetRow = startRow + (cell.y - minRow);
+
+            // Bounds sudah dijamin oleh loop range, tapi guard tetap disimpan untuk safety.
+            if (targetCol < 0 || targetCol >= grid.Columns ||
+                targetRow < 0 || targetRow >= grid.Rows) return false;
+
+            int flatIndex = targetRow * grid.Columns + targetCol;
+            GridSquare square = grid.GridSquares[flatIndex].GetComponent<GridSquare>();
+
+            if (square == null || square.IsOccupied) return false;
+        }
+
+        return true;
+    }
+
     public bool HasAnyValidPlacementForAll(Grid grid, List<ShapeData> availableShapes)
     {
-        // Game over hanya terjadi jika SEMUA shape yang tersedia tidak bisa dipasang di mana pun.
         foreach (ShapeData shape in availableShapes)
         {
             if (HasAnyValidPlacement(grid, shape)) return false;
@@ -90,8 +110,14 @@ public class GameOverDetector
                 targetRow < 0 || targetRow >= grid.Rows) return false;
 
             int flatIndex = targetRow * grid.Columns + targetCol;
-            GridSquare square = grid.GridSquares[flatIndex].GetComponent<GridSquare>();
 
+            if (flatIndex < 0 || flatIndex >= grid.GridSquares.Count) return false;
+
+            int verifyCol = flatIndex % grid.Columns;
+            int verifyRow = flatIndex / grid.Columns;
+            if (verifyCol != targetCol || verifyRow != targetRow) return false;
+
+            GridSquare square = grid.GridSquares[flatIndex].GetComponent<GridSquare>();
             if (square == null || square.IsOccupied) return false;
         }
 
