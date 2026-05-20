@@ -1,15 +1,25 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndDragHandler
 {
     // ============ VARIABLES ============
 
+    [Header("Validation Colors")]
+    [Tooltip("The tint color applied to the dragged shape when the placement position is safe and valid.")]
+    [SerializeField] private Color shapeValidColor = Color.white;
+
+    [Header("Validation Colors")]
+    [Tooltip("The tint color applied to the dragged shape when hovering over occupied or out-of-bounds grid squares.")]
+    [SerializeField] private Color shapeInvalidColor = Color.red;
+
     private Draggable draggableComponent;
     private Shape shapeComponent;
     private Grid targetGrid;
     private List<GridSquare> highlightedSquares = new List<GridSquare>();
+    private Image[] childImages;
 
     // ============ UNITY EVENTS ============
 
@@ -24,6 +34,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        childImages = GetComponentsInChildren<Image>();
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -33,13 +44,20 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
         if (targetGrid == null || shapeComponent == null || shapeComponent.CurrentShapeData == null) return;
 
         List<GridSquare> targetSquares = EvaluateHoveredSquares();
+        
         if (targetSquares != null)
         {
+            SetShapeColor(shapeValidColor);
+
             foreach (GridSquare square in targetSquares)
             {
                 square.UpdateHoverState(Color.white);
                 highlightedSquares.Add(square);
             }
+        }
+        else
+        {
+            SetShapeColor(shapeInvalidColor);
         }
     }
 
@@ -69,10 +87,24 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
         }
 
         ClearPreviousHighlights();
+        SetShapeColor(Color.white);
         transform.localPosition = Vector3.zero;
     }
 
     // ============ LOGIC ============
+
+    private void SetShapeColor(Color targetColor)
+    {
+        if (childImages == null) return;
+
+        foreach (Image img in childImages)
+        {
+            if (img != null)
+            {
+                img.color = targetColor;
+            }
+        }
+    }
 
     private List<GridSquare> EvaluateHoveredSquares()
     {
