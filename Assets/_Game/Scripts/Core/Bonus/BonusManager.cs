@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BonusManager : MonoBehaviour
@@ -5,8 +6,16 @@ public class BonusManager : MonoBehaviour
     public static BonusManager Instance { get; private set; }
 
     [SerializeField] private BonusColorData bonusColorData;
-    private BlockOptionColorChanger blockOptionColorChanger;
+
+    [SerializeField]
+    [Range(0, 100)]
+    private int bonucChangePercentage = 20;
     private int currentColorIndex = 0;
+
+    private BlockOptionColorChanger blockOptionColorChanger;
+    [SerializeField] private BonusPopupUI bonusPopupUI;
+
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -44,6 +53,17 @@ public class BonusManager : MonoBehaviour
     {
         int random = Random.Range(0, bonusColorData.bonusColorEnums.Length);
         currentColorIndex = random;
+
+        int change = Random.Range(0, 100);
+
+        if (change < bonucChangePercentage)
+        {
+            int gacha = Random.Range(0, bonusColorData.bonusColorEnums.Length);
+            int bonusIndex = gacha;
+            bonusPopupUI.gameObject.SetActive(true);
+            bonusPopupUI.SetBonusSprite(bonusColorData.bonusColorEnums[bonusIndex].colorOption);
+        }
+
         ApplyBonusColor();
     }
 }
