@@ -1652,6 +1652,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2020850859}
   - component: {fileID: 2020850860}
+  - component: {fileID: 2020850861}
   m_Layer: 5
   m_Name: Grid
   m_TagString: Grid
@@ -1695,6 +1696,20 @@ MonoBehaviour:
   squaresGap: 3
   everySquareOffset: 0
   gridSquare: {fileID: 5436919776708397862, guid: 4ab196d7f25c78037aa329b790a3dcea, type: 3}
+--- !u!114 &2020850861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2020850858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c9905d74bf1b401ebb5219a15d74604, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grid: {fileID: 0}
+  clearDelay: 0.15
 --- !u!1001 &2022967269
 PrefabInstance:
   m_ObjectHideFlags: 0
