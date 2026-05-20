@@ -19,6 +19,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     private Grid targetGrid;
     private List<GridSquare> highlightedSquares = new List<GridSquare>();
     private Image[] childImages;
+    private ScoreManager scoreManager;
 
     // ============ STRUCTS ============
 
@@ -34,8 +35,10 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     private void Awake()
     {
         draggableComponent = GetComponent<Draggable>();
-        shapeComponent     = GetComponent<Shape>();
-        targetGrid         = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<Grid>();
+        shapeComponent = GetComponent<Shape>();
+
+        targetGrid = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<Grid>();
+        scoreManager = Object.FindFirstObjectByType<ScoreManager>();
     }
 
     // ============ INTERACTIVE UI LOGIC ============
@@ -61,7 +64,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
         {
             square.UpdateHoverState(
                 validHoverColor: new Color(0.4f, 1f, 0.4f, 1f),
-                conflictColor:   new Color(1f, 0.3f, 0.3f, 1f)
+                conflictColor: new Color(1f, 0.3f, 0.3f, 1f)
             );
             highlightedSquares.Add(square);
         }
@@ -79,6 +82,8 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
                 {
                     square.PlaceShapeBlock();
                 }
+
+                scoreManager?.ReportPlacement(result.Squares.Count);
 
                 BlockOptionSlot parentSlot = GetComponentInParent<BlockOptionSlot>();
                 BlockOptionManager manager = Object.FindFirstObjectByType<BlockOptionManager>();
@@ -167,9 +172,9 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
         int baseGridCol = anchorCol - centerColOffset;
         int baseGridRow = anchorRow - centerRowOffset;
 
-        List<GridSquare> squares       = new List<GridSquare>();
-        List<bool>       conflictFlags = new List<bool>();
-        bool             hasConflict   = false;
+        List<GridSquare> squares = new List<GridSquare>();
+        List<bool> conflictFlags = new List<bool>();
+        bool hasConflict = false;
 
         for (int r = 0; r < data.Rows; r++)
         {
@@ -201,9 +206,9 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
 
         return new EvaluationResult
         {
-            Squares       = squares,
+            Squares = squares,
             ConflictFlags = conflictFlags,
-            IsFullyValid  = !hasConflict
+            IsFullyValid = !hasConflict
         };
     }
 

@@ -5,10 +5,11 @@ public class GridCompleteChecker : MonoBehaviour
 {
     // ============ VARIABLES ============
 
-    private Grid              grid;
-    private GridLineDetector  lineDetector;
+    private Grid               grid;
+    private GridLineDetector   lineDetector;
     private GridIndexCollector indexCollector;
-    private GridClearBlink    clearBlinkHandler;
+    private GridClearBlink     clearBlinkHandler;
+    private ScoreManager       scoreManager;
 
     // ============ UNITY EVENTS ============
 
@@ -23,6 +24,12 @@ public class GridCompleteChecker : MonoBehaviour
         lineDetector      = new GridLineDetector();
         indexCollector    = new GridIndexCollector();
         clearBlinkHandler = new GridClearBlink();
+        scoreManager      = Object.FindFirstObjectByType<ScoreManager>();
+
+        if (scoreManager == null)
+        {
+            Debug.LogWarning("GridCompleteChecker: ScoreManager not found in scene. Clear bonuses will not be tracked.");
+        }
     }
 
     void Start()
@@ -44,6 +51,8 @@ public class GridCompleteChecker : MonoBehaviour
         List<int> completedBoxes   = lineDetector.GetCompletedBoxes(grid);
 
         if (completedRows.Count == 0 && completedColumns.Count == 0 && completedBoxes.Count == 0) return;
+
+        scoreManager?.ReportClear(completedRows, completedColumns, completedBoxes);
 
         HashSet<int> squareIndicesToClear = indexCollector.Collect(grid, completedRows, completedColumns, completedBoxes);
 
