@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8f01137fe8a7ee218f6dd9be1b020de, type: 3}
-  m_Name: Shape
+  m_Name: L - Shape - Botright
   m_EditorClassIdentifier: 
   columns: 3
   rows: 3
-  gridStates: 000000000101000000
+  gridStates: 000001000001000101
