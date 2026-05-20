@@ -12,7 +12,6 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndD
     private Canvas targetCanvas;
     private GridCompleteChecker grid;
     private RectTransform rectTransform;
-
     public bool IsDragging { get; private set; }
 
     // ============ UNITY EVENTS ============
