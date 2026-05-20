@@ -22,4 +22,8 @@ public class ScoreConfig : ScriptableObject
     [Header("Combo Multiplier")]
     [Tooltip("Each additional line cleared simultaneously beyond the first adds this multiplier to the total clear bonus.")]
     public float comboMultiplierStep = 0.5f;
+
+    [Header("Bonus Color Match")]
+    [Tooltip("Multiplier applied to blocks that match the active bonus color when cleared.")]
+    public float bonusColorMultiplier = 2f;
 }

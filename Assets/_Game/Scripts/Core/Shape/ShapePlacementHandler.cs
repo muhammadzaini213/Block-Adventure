@@ -87,7 +87,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
             {
                 foreach (GridSquare square in result.Squares)
                 {
-                    square.PlaceShapeBlock(BonusManager.Instance.currentBonusColorSprite);
+                    square.PlaceShapeBlock(BonusManager.Instance.currentBonusColorSprite, BonusManager.Instance.currentColorIndex);
                 }
 
                 scoreManager?.ReportPlacement(result.Squares.Count);

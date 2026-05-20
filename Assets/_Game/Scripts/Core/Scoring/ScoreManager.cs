@@ -30,7 +30,7 @@ public class ScoreManager : MonoBehaviour
             return;
         }
         scoreUI = Object.FindFirstObjectByType<ScoreUI>();
-        highScoreUI = Object.FindFirstObjectByType<HighScoreUI>(); 
+        highScoreUI = Object.FindFirstObjectByType<HighScoreUI>();
 
         highScoreManager = Object.FindFirstObjectByType<HighScoreManager>();
 
@@ -50,6 +50,15 @@ public class ScoreManager : MonoBehaviour
         Debug.Log($"[ScoreManager] Placement: +{gained} ({placedBlockCount} blocks). Total: {currentScore}");
     }
 
+    public void ReportBonusMatch(int bonusCount)
+    {
+        if (scoreConfig == null) return;
+
+        int gained = calculator.CalculateBonusMatchScore(scoreConfig, bonusCount);
+        AddScore(gained);
+
+        Debug.Log($"[ScoreManager] Bonus color match: +{gained} ({bonusCount} squares x{scoreConfig.bonusColorMultiplier}). Total: {currentScore}");
+    }
     public void ReportClear(List<int> clearedRows, List<int> clearedColumns, List<int> clearedBoxes)
     {
         if (scoreConfig == null) return;
