@@ -3,13 +3,6 @@ using UnityEngine.UI;
 
 public class ShapeColor : MonoBehaviour
 {
-    public ColorOption colorOption { get; private set; }
-
-    public void SetColorOption(ColorOption newColorOption)
-    {
-        colorOption = newColorOption;
-    }
-
     public void UpdateShapeColor(Sprite newColor)
     {
         Image[] shapeImages = GetComponentsInChildren<Image>();

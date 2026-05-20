@@ -10,7 +10,7 @@ public class GridLineDetector
         List<int> completedRows = new List<int>();
         IReadOnlyList<GameObject> squares = grid.GridSquares;
         int columns = grid.Columns;
-        int rows    = grid.Rows;
+        int rows = grid.Rows;
 
         for (int row = 0; row < rows; row++)
         {
@@ -37,7 +37,7 @@ public class GridLineDetector
         List<int> completedColumns = new List<int>();
         IReadOnlyList<GameObject> squares = grid.GridSquares;
         int columns = grid.Columns;
-        int rows    = grid.Rows;
+        int rows = grid.Rows;
 
         for (int col = 0; col < columns; col++)
         {
@@ -75,7 +75,7 @@ public class GridLineDetector
                 {
                     for (int localCol = 0; localCol < 3; localCol++)
                     {
-                        int index  = ((boxRow * 3) + localRow) * columns + ((boxCol * 3) + localCol);
+                        int index = ((boxRow * 3) + localRow) * columns + ((boxCol * 3) + localCol);
                         GridSquare square = squares[index].GetComponent<GridSquare>();
 
                         if (square == null || !square.IsOccupied) { boxComplete = false; break; }
@@ -94,5 +94,22 @@ public class GridLineDetector
         }
 
         return completedBoxes;
+    }
+
+    public HashSet<int> GetBonusColorSquares(Grid grid, int bonusColorIndex)
+    {
+        HashSet<int> bonusSquares = new HashSet<int>();
+        IReadOnlyList<GameObject> squares = grid.GridSquares;
+
+        for (int i = 0; i < squares.Count; i++)
+        {
+            GridSquare square = squares[i].GetComponent<GridSquare>();
+            if (square != null && square.IsOccupied && square.currentBonusColorIndex == bonusColorIndex)
+            {
+                bonusSquares.Add(i);
+            }
+        }
+
+        return bonusSquares;
     }
 }

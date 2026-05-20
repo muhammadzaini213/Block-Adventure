@@ -50,16 +50,33 @@ public class GridCompleteChecker : MonoBehaviour
         List<int> completedColumns = lineDetector.GetCompletedColumns(grid);
         List<int> completedBoxes = lineDetector.GetCompletedBoxes(grid);
 
-        BonusManager.Instance?.ApplyBonusColor();
         if (completedRows.Count == 0 && completedColumns.Count == 0 && completedBoxes.Count == 0)
         {
             onClearCompleted?.Invoke();
             return;
         }
 
-        scoreManager?.ReportClear(completedRows, completedColumns, completedBoxes);
+        BonusManager.Instance?.CycleBonusColor();
 
         HashSet<int> squareIndicesToClear = indexCollector.Collect(grid, completedRows, completedColumns, completedBoxes);
+        HashSet<int> bonusSquares = lineDetector.GetBonusColorSquares(grid, BonusManager.Instance.currentColorIndex);
+        int bonusCount = 0;
+
+        foreach (int index in bonusSquares)
+        {
+            if (squareIndicesToClear.Add(index))
+            {
+                bonusCount++;
+            }
+        }
+
+        scoreManager?.ReportClear(completedRows, completedColumns, completedBoxes);
+
+        if (bonusCount > 0)
+        {
+            scoreManager?.ReportBonusMatch(bonusCount);
+            Debug.Log($"[GridCompleteChecker] Bonus clear! {bonusCount} squares matched NEW bonus color.");
+        }
 
         StartCoroutine(clearBlinkHandler.ClearSquaresWithDelay(squareIndicesToClear, grid, onClearCompleted));
     }

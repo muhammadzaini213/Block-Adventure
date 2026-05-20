@@ -55,7 +55,7 @@ public class BlockOptionSlot : MonoBehaviour
                 shapeRect.localScale = Vector3.one;
             }
 
-            containedShape.GenerateShape();
+            containedShape.GenerateShape(BonusManager.Instance.currentBonusColorSprite);
         }
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(RectTransform))]
 public class Shape : MonoBehaviour
@@ -12,8 +13,8 @@ public class Shape : MonoBehaviour
     [Header("Shape Data Configuration")]
     [Tooltip("The matrix data structure of the block shape to be generated.")]
     [SerializeField] private ShapeData shapeData;
-
     private Grid mainGridReference;
+    private Sprite shapeColorSprite;
 
     // ============ PROPERTIES ============
     
@@ -44,7 +45,7 @@ public class Shape : MonoBehaviour
     private void SetupAndGenerate()
     {
         ConfigureLifecycleAndLayout();
-        GenerateShape();
+        GenerateShape(BonusManager.Instance.currentBonusColorSprite);
     }
 
     private void ConfigureLifecycleAndLayout()
@@ -59,8 +60,10 @@ public class Shape : MonoBehaviour
         }
     }
 
-    public void GenerateShape()
+    public void GenerateShape(Sprite shapeColorSprite)
     {
+        this.shapeColorSprite = shapeColorSprite;
+
         ClearGeneratedObjects();
 
         if (uiPrefab == null || shapeData == null)
