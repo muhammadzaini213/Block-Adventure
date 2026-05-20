@@ -14,6 +14,10 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndD
     private RectTransform rectTransform;
     public bool IsDragging { get; private set; }
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip dragSound;
+    [SerializeField][Range(0f, 10f)] private float dragVolume = 2f;
+
     // ============ UNITY EVENTS ============
 
     private void Awake()
@@ -38,6 +42,8 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndD
     public void OnPointerDown(PointerEventData eventData)
     {
         IsDragging = true;
+        SfxPlayer.Instance.PlayUISfx(dragSound, dragVolume);
+
         Debug.Log($"[Draggable] [{gameObject.name}] Started being dragged at screen position {eventData.position}");
     }
 

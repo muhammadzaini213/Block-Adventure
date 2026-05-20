@@ -219,6 +219,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shapeValidColor: {r: 1, g: 1, b: 1, a: 1}
   shapeInvalidColor: {r: 1, g: 0, b: 0, a: 1}
+  placementSound: {fileID: 8300000, guid: aceb3c74f703b26fb8324dc850cae306, type: 3}
+  placementVolume: 2
 --- !u!114 &-7910772576322114172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +234,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetCanvas: {fileID: 0}
+  dragSound: {fileID: 8300000, guid: 87f0a37642836f4dc89595fceb5e1c02, type: 3}
+  dragVolume: 4.75
 --- !u!114 &1828487009155283713
 MonoBehaviour:
   m_ObjectHideFlags: 0

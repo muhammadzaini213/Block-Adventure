@@ -15,6 +15,19 @@ public class GameOverPopup : MonoBehaviour
     [SerializeField] private Sprite newHighScoreSprite;
     [SerializeField] private Sprite gameOverSprite;
 
+    [Header("Audio")]
+    [SerializeField]
+    private AudioClip gameOverSound;
+    [SerializeField]
+    [Range(0f, 10f)]
+    private float gameOverSoundVolume = 0.8f;
+
+    [SerializeField] private AudioClip newHighScoreSound;
+
+    [SerializeField]
+    [Range(0f, 10f)]
+    private float newHighScoreSoundVolume = 0.8f;
+
     private ScoreManager scoreManager;
 
     void Awake()
@@ -29,6 +42,7 @@ public class GameOverPopup : MonoBehaviour
         {
             finalScoreText.text = $"{scoreManager.CurrentScore}";
         }
+
     }
 
     public void SetHighScoreStatus(bool isNewHighScore)
@@ -36,6 +50,15 @@ public class GameOverPopup : MonoBehaviour
         if (highScoreImage != null)
         {
             highScoreImage.sprite = isNewHighScore ? newHighScoreSprite : gameOverSprite;
+        }
+
+        if (isNewHighScore && newHighScoreSound != null)
+        {
+            SfxPlayer.Instance?.PlayUISfx(newHighScoreSound, newHighScoreSoundVolume);
+        }
+        else if (!isNewHighScore && gameOverSound != null)
+        {
+            SfxPlayer.Instance?.PlayUISfx(gameOverSound, gameOverSoundVolume);
         }
     }
 

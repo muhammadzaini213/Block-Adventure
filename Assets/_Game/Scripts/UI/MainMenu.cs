@@ -8,17 +8,15 @@ public class MainMenu : MonoBehaviour
     [Tooltip("The name of the main gameplay scene to load when starting the game.")]
     [SerializeField] private string gameplaySceneName = "MainGameplay";
 
-    // ============ UNITY EVENTS ============
-
-    void Start()
-    {
-        // Optional: Add any main menu initialization logic here
-    }
+    [Header("Audio")]
+    [SerializeField] private AudioClip menuButtonSound;
+    [SerializeField] [Range(0f, 10f)] private float menuButtonVolume = 2f;
 
     // ============ UI INTERACTIONS ============
 
     public void OnStartGameButtonPressed()
     {
+        SfxPlayer.Instance.PlayUISfx(menuButtonSound, menuButtonVolume);
         if (!string.IsNullOrEmpty(gameplaySceneName))
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(gameplaySceneName);
@@ -31,6 +29,7 @@ public class MainMenu : MonoBehaviour
 
     public void OnExitGameButtonPressed()
     {
+        SfxPlayer.Instance.PlayUISfx(menuButtonSound, menuButtonVolume);
         Application.Quit();
     }
 }
