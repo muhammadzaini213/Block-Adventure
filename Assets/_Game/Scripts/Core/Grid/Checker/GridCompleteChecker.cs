@@ -50,6 +50,7 @@ public class GridCompleteChecker : MonoBehaviour
         List<int> completedColumns = lineDetector.GetCompletedColumns(grid);
         List<int> completedBoxes = lineDetector.GetCompletedBoxes(grid);
 
+        BonusManager.Instance?.ApplyBonusColor();
         if (completedRows.Count == 0 && completedColumns.Count == 0 && completedBoxes.Count == 0)
         {
             onClearCompleted?.Invoke();

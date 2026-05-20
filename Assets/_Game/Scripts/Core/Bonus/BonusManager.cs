@@ -27,11 +27,23 @@ public class BonusManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        ApplyBonusColor();
+    }
+
+
+    public void ApplyBonusColor()
+    {
+        if (blockOptionColorChanger == null || bonusColorData == null) return;
+        BonusColorEnum currentColorEnum = bonusColorData.bonusColorEnums[currentColorIndex];
+        blockOptionColorChanger.ChangeShapeColors(currentColorEnum.color);
+    }
+
     public void CycleBonusColor()
     {
         int random = Random.Range(0, bonusColorData.bonusColorEnums.Length);
         currentColorIndex = random;
-        BonusColorEnum newColorEnum = bonusColorData.bonusColorEnums[currentColorIndex];
-        blockOptionColorChanger.ChangeShapeColors(newColorEnum.color);
+        ApplyBonusColor();
     }
 }

@@ -41,7 +41,6 @@ public class GridClearBlink
             Debug.Log($"[GridClearBlink] Cleared square {square.gameObject.name}.");
         }
 
-        // Semua square sudah benar-benar di-clear sebelum callback dipanggil.
         onCompleted?.Invoke();
         BonusManager.Instance?.CycleBonusColor();
     }

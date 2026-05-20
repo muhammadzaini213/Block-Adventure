@@ -87,7 +87,6 @@ public class BlockOptionManager : MonoBehaviour
 
         foreach (BlockOptionSlot slot in blockOptionSlots)
         {
-            // Slot dianggap aktif jika masih punya child shape di dalamnya.
             if (slot != null && slot.transform.childCount > 0)
             {
                 Shape shapeComp = slot.GetComponentInChildren<Shape>();
