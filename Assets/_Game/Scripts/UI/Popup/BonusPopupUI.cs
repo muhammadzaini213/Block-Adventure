@@ -26,9 +26,16 @@ public class BonusPopupUI : MonoBehaviour
     [SerializeField] private float displayDuration = 2f;
     [SerializeField] private float dismissDuration = 0.3f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip bonusPopupSound;
+    [SerializeField] [Range(0f, 10f)] private float bonusPopupVolume = 2f;
+
     private void OnEnable()
     {
         transform.localScale = Vector3.zero;
+
+        SfxPlayer.Instance.PlayUISfx(bonusPopupSound, bonusPopupVolume);
+        
         StartCoroutine(PopupAnimation());
     }
 

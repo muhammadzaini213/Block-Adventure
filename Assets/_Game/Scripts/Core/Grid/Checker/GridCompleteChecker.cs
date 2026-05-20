@@ -11,6 +11,11 @@ public class GridCompleteChecker : MonoBehaviour
     private GridClearBlink clearBlinkHandler;
     private ScoreManager scoreManager;
 
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip clearSound;
+    [SerializeField][Range(0f, 10f)] private float clearVolume = 2f;
+
     // ============ UNITY EVENTS ============
 
     void Awake()
@@ -77,6 +82,7 @@ public class GridCompleteChecker : MonoBehaviour
             scoreManager?.ReportBonusMatch(bonusCount);
             Debug.Log($"[GridCompleteChecker] Bonus clear! {bonusCount} squares matched NEW bonus color.");
         }
+        SfxPlayer.Instance.PlayUISfx(clearSound, clearVolume);
 
         StartCoroutine(clearBlinkHandler.ClearSquaresWithDelay(squareIndicesToClear, grid, onClearCompleted));
     }

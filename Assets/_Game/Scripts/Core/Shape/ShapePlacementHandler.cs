@@ -14,6 +14,9 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     [Tooltip("The tint color applied to each shape block individually when its target grid slot is already occupied.")]
     [SerializeField] private Color shapeInvalidColor = Color.red;
 
+    [SerializeField] private AudioClip placementSound;
+    [SerializeField] [Range(0f, 10f)] private float placementVolume = 2f;
+
     private Draggable draggableComponent;
     private Shape shapeComponent;
     private Grid targetGrid;
@@ -91,6 +94,8 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
                 }
 
                 scoreManager?.ReportPlacement(result.Squares.Count);
+
+                SfxPlayer.Instance.PlayUISfx(placementSound, placementVolume);
 
                 BlockOptionSlot parentSlot = GetComponentInParent<BlockOptionSlot>();
                 BlockOptionManager manager = Object.FindFirstObjectByType<BlockOptionManager>();
