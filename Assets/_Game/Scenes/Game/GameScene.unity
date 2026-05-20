@@ -905,6 +905,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1759438547}
+    - target: {fileID: 3706487558223488969, guid: 2a1935087be0b9baabfd648c2adefefd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3706487558223488969, guid: 2a1935087be0b9baabfd648c2adefefd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5468151931009648109, guid: 2a1935087be0b9baabfd648c2adefefd, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
