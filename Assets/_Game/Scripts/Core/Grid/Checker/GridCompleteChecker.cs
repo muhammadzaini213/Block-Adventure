@@ -42,7 +42,7 @@ public class GridCompleteChecker : MonoBehaviour
 
     // ============ PUBLIC API ============
 
-    public void RunLineCheck()
+    public void RunLineCheck(System.Action onClearCompleted = null)
     {
         if (grid == null) return;
 
@@ -50,12 +50,16 @@ public class GridCompleteChecker : MonoBehaviour
         List<int> completedColumns = lineDetector.GetCompletedColumns(grid);
         List<int> completedBoxes   = lineDetector.GetCompletedBoxes(grid);
 
-        if (completedRows.Count == 0 && completedColumns.Count == 0 && completedBoxes.Count == 0) return;
+        if (completedRows.Count == 0 && completedColumns.Count == 0 && completedBoxes.Count == 0)
+        {
+            onClearCompleted?.Invoke();
+            return;
+        }
 
         scoreManager?.ReportClear(completedRows, completedColumns, completedBoxes);
 
         HashSet<int> squareIndicesToClear = indexCollector.Collect(grid, completedRows, completedColumns, completedBoxes);
 
-        StartCoroutine(clearBlinkHandler.ClearSquaresWithDelay(squareIndicesToClear, grid));
+        StartCoroutine(clearBlinkHandler.ClearSquaresWithDelay(squareIndicesToClear, grid, onClearCompleted));
     }
 }

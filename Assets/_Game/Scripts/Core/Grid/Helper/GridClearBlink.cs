@@ -1,25 +1,19 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class GridClearBlink
 {
-    [Header("Clear Settings")]
-    [Tooltip("Delay in seconds before cleared squares visually disappear after a line completes.")]
-    [SerializeField] private float clearDelay = 0.15f;
-
     // ============ VARIABLES ============
 
-    [Tooltip("How many times the squares blink before disappearing.")]
-    [SerializeField] private int blinkCount = 3;
+    private int   blinkCount    = 3;
+    private float blinkInterval = 0.1f;
+    private float clearDelay    = 0.15f;
 
-    [Tooltip("Duration in seconds of each individual blink on/off cycle.")]
-    [SerializeField] private float blinkInterval = 0.1f;
+    // ============ PUBLIC API ============
 
-
-    // ============ CLEARING ============
-
-    public IEnumerator ClearSquaresWithDelay(HashSet<int> indicesToClear, Grid grid)
+    public IEnumerator ClearSquaresWithDelay(HashSet<int> indicesToClear, Grid grid, Action onCompleted = null)
     {
         yield return new WaitForSeconds(clearDelay);
 
@@ -46,7 +40,12 @@ public class GridClearBlink
             square.ClearOccupiedState();
             Debug.Log($"[GridClearBlink] Cleared square {square.gameObject.name}.");
         }
+
+        // Semua square sudah benar-benar di-clear sebelum callback dipanggil.
+        onCompleted?.Invoke();
     }
+
+    // ============ LOGIC ============
 
     private void SetSquaresVisibility(List<GridSquare> squares, bool visible)
     {

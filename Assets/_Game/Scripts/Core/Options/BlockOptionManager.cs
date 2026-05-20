@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BlockOptionManager : MonoBehaviour
@@ -78,5 +79,25 @@ public class BlockOptionManager : MonoBehaviour
         shapeComp.CurrentShapeData = chosenData;
 
         slot.SpawnShape(shapeComp);
+    }
+
+    public List<ShapeData> GetAvailableShapes()
+    {
+        List<ShapeData> available = new List<ShapeData>();
+
+        foreach (BlockOptionSlot slot in blockOptionSlots)
+        {
+            // Slot dianggap aktif jika masih punya child shape di dalamnya.
+            if (slot != null && slot.transform.childCount > 0)
+            {
+                Shape shapeComp = slot.GetComponentInChildren<Shape>();
+                if (shapeComp != null && shapeComp.CurrentShapeData != null)
+                {
+                    available.Add(shapeComp.CurrentShapeData);
+                }
+            }
+        }
+
+        return available;
     }
 }
