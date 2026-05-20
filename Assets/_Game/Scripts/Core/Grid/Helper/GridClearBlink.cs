@@ -7,9 +7,9 @@ public class GridClearBlink
 {
     // ============ VARIABLES ============
 
-    private int   blinkCount    = 3;
+    private int blinkCount = 3;
     private float blinkInterval = 0.1f;
-    private float clearDelay    = 0.15f;
+    private float clearDelay = 0.15f;
 
     // ============ PUBLIC API ============
 
@@ -41,8 +41,8 @@ public class GridClearBlink
             Debug.Log($"[GridClearBlink] Cleared square {square.gameObject.name}.");
         }
 
-        // Semua square sudah benar-benar di-clear sebelum callback dipanggil.
         onCompleted?.Invoke();
+        BonusManager.Instance?.CycleBonusColor();
     }
 
     // ============ LOGIC ============
