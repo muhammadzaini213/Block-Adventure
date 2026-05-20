@@ -8,11 +8,10 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     // ============ VARIABLES ============
 
     [Header("Validation Colors")]
-    [Tooltip("The tint color applied to the dragged shape when the placement position is safe and valid.")]
+    [Tooltip("The tint color applied to each shape block when its target grid slot is empty and safe to place.")]
     [SerializeField] private Color shapeValidColor = Color.white;
 
-    [Header("Validation Colors")]
-    [Tooltip("The tint color applied to the dragged shape when hovering over occupied or out-of-bounds grid squares.")]
+    [Tooltip("The tint color applied to each shape block individually when its target grid slot is already occupied.")]
     [SerializeField] private Color shapeInvalidColor = Color.red;
 
     private Draggable draggableComponent;
@@ -21,13 +20,22 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     private List<GridSquare> highlightedSquares = new List<GridSquare>();
     private Image[] childImages;
 
+    // ============ STRUCTS ============
+
+    private struct EvaluationResult
+    {
+        public List<GridSquare> Squares;
+        public List<bool> ConflictFlags;
+        public bool IsFullyValid;
+    }
+
     // ============ UNITY EVENTS ============
 
     private void Awake()
     {
         draggableComponent = GetComponent<Draggable>();
-        shapeComponent = GetComponent<Shape>();
-        targetGrid = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<Grid>();
+        shapeComponent     = GetComponent<Shape>();
+        targetGrid         = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<Grid>();
     }
 
     // ============ INTERACTIVE UI LOGIC ============
@@ -43,21 +51,19 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
 
         if (targetGrid == null || shapeComponent == null || shapeComponent.CurrentShapeData == null) return;
 
-        List<GridSquare> targetSquares = EvaluateHoveredSquares();
-        
-        if (targetSquares != null)
-        {
-            SetShapeColor(shapeValidColor);
+        EvaluationResult result = EvaluateHoveredSquares();
 
-            foreach (GridSquare square in targetSquares)
-            {
-                square.UpdateHoverState(Color.white);
-                highlightedSquares.Add(square);
-            }
-        }
-        else
+        if (result.Squares == null) return;
+
+        ApplyPerBlockColors(result.ConflictFlags);
+
+        foreach (GridSquare square in result.Squares)
         {
-            SetShapeColor(shapeInvalidColor);
+            square.UpdateHoverState(
+                validHoverColor: new Color(0.4f, 1f, 0.4f, 1f),
+                conflictColor:   new Color(1f, 0.3f, 0.3f, 1f)
+            );
+            highlightedSquares.Add(square);
         }
     }
 
@@ -65,17 +71,18 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     {
         if (targetGrid != null && shapeComponent != null && shapeComponent.CurrentShapeData != null)
         {
-            List<GridSquare> targetSquares = EvaluateHoveredSquares();
-            if (targetSquares != null)
+            EvaluationResult result = EvaluateHoveredSquares();
+
+            if (result.Squares != null && result.IsFullyValid)
             {
-                foreach (GridSquare square in targetSquares)
+                foreach (GridSquare square in result.Squares)
                 {
                     square.PlaceShapeBlock();
                 }
 
                 BlockOptionSlot parentSlot = GetComponentInParent<BlockOptionSlot>();
                 BlockOptionManager manager = Object.FindFirstObjectByType<BlockOptionManager>();
-                
+
                 if (manager != null && parentSlot != null)
                 {
                     manager.OnShapePlacedSuccessfully(parentSlot);
@@ -87,38 +94,49 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
         }
 
         ClearPreviousHighlights();
-        SetShapeColor(Color.white);
+        ResetShapeColor();
         transform.localPosition = Vector3.zero;
     }
 
     // ============ LOGIC ============
 
-    private void SetShapeColor(Color targetColor)
+    private void ApplyPerBlockColors(List<bool> conflictFlags)
+    {
+        if (childImages == null || conflictFlags == null) return;
+
+        for (int i = 0; i < childImages.Length && i < conflictFlags.Count; i++)
+        {
+            if (childImages[i] != null)
+            {
+                childImages[i].color = conflictFlags[i] ? shapeInvalidColor : shapeValidColor;
+            }
+        }
+    }
+
+    private void ResetShapeColor()
     {
         if (childImages == null) return;
 
         foreach (Image img in childImages)
         {
-            if (img != null)
-            {
-                img.color = targetColor;
-            }
+            if (img != null) img.color = Color.white;
         }
     }
 
-    private List<GridSquare> EvaluateHoveredSquares()
+    private EvaluationResult EvaluateHoveredSquares()
     {
+        EvaluationResult empty = new EvaluationResult { Squares = null };
+
         GridSquare anchorSquare = DetectSquareUnderPivot();
-        if (anchorSquare == null) return null;
+        if (anchorSquare == null) return empty;
 
         int anchorIndex = GetGridSquareIndex(anchorSquare);
-        if (anchorIndex == -1) return null;
+        if (anchorIndex == -1) return empty;
 
-        int anchorCol = anchorIndex % 9;
-        int anchorRow = anchorIndex / 9;
+        int anchorCol = anchorIndex % targetGrid.Columns;
+        int anchorRow = anchorIndex / targetGrid.Columns;
 
         ShapeData data = shapeComponent.CurrentShapeData;
-        List<GridSquare> matchingSquares = new List<GridSquare>();
 
         int minCol = int.MaxValue;
         int maxCol = int.MinValue;
@@ -141,7 +159,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
             }
         }
 
-        if (!hasActiveCells) return null;
+        if (!hasActiveCells) return empty;
 
         int centerColOffset = Mathf.RoundToInt((minCol + maxCol) * 0.5f) - minCol;
         int centerRowOffset = Mathf.RoundToInt((minRow + maxRow) * 0.5f) - minRow;
@@ -149,33 +167,44 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
         int baseGridCol = anchorCol - centerColOffset;
         int baseGridRow = anchorRow - centerRowOffset;
 
+        List<GridSquare> squares       = new List<GridSquare>();
+        List<bool>       conflictFlags = new List<bool>();
+        bool             hasConflict   = false;
+
         for (int r = 0; r < data.Rows; r++)
         {
             for (int c = 0; c < data.Columns; c++)
             {
-                if (data.GetCellState(c, r))
-                {
-                    int localColOffset = c - minCol;
-                    int localRowOffset = r - minRow;
+                if (!data.GetCellState(c, r)) continue;
 
-                    int targetCol = baseGridCol + localColOffset;
-                    int targetRow = baseGridRow + localRowOffset;
+                int localColOffset = c - minCol;
+                int localRowOffset = r - minRow;
 
-                    if (targetCol >= 9 || targetRow >= 9 || targetCol < 0 || targetRow < 0) return null;
+                int targetCol = baseGridCol + localColOffset;
+                int targetRow = baseGridRow + localRowOffset;
 
-                    int flatIndex = targetRow * 9 + targetCol;
-                    if (flatIndex < 0 || flatIndex >= targetGrid.GridSquares.Count) return null;
+                if (targetCol < 0 || targetCol >= targetGrid.Columns ||
+                    targetRow < 0 || targetRow >= targetGrid.Rows) return empty;
 
-                    GridSquare targetSquare = targetGrid.GridSquares[flatIndex].GetComponent<GridSquare>();
-                    
-                    if (targetSquare.IsOccupied) return null;
+                int flatIndex = targetRow * targetGrid.Columns + targetCol;
+                if (flatIndex < 0 || flatIndex >= targetGrid.GridSquares.Count) return empty;
 
-                    matchingSquares.Add(targetSquare);
-                }
+                GridSquare targetSquare = targetGrid.GridSquares[flatIndex].GetComponent<GridSquare>();
+
+                bool isConflict = targetSquare.IsOccupied;
+                if (isConflict) hasConflict = true;
+
+                squares.Add(targetSquare);
+                conflictFlags.Add(isConflict);
             }
         }
 
-        return matchingSquares;
+        return new EvaluationResult
+        {
+            Squares       = squares,
+            ConflictFlags = conflictFlags,
+            IsFullyValid  = !hasConflict
+        };
     }
 
     private GridSquare DetectSquareUnderPivot()
@@ -210,10 +239,7 @@ public class ShapePlacementHandler : MonoBehaviour, IPointerDownHandler, IDragHa
     {
         foreach (GridSquare square in highlightedSquares)
         {
-            if (square != null)
-            {
-                square.RevertHoverState();
-            }
+            if (square != null) square.RevertHoverState();
         }
         highlightedSquares.Clear();
     }
