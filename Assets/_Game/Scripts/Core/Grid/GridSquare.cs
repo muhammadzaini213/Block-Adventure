@@ -51,7 +51,7 @@ public class GridSquare : MonoBehaviour
     public void SetSquareSize(Vector2 size, float scale)
     {
         RectTransform rectTransform = GetComponent<RectTransform>();
-        
+
         if (rectTransform != null)
         {
             rectTransform.sizeDelta = size;
@@ -59,12 +59,24 @@ public class GridSquare : MonoBehaviour
         }
     }
 
-    public void UpdateHoverState(Color hoverColor)
+    public void UpdateHoverState(Color validHoverColor, Color conflictColor)
     {
-        if (IsOccupied || normalImage == null) return;
+        if (normalImage == null) return;
 
-        normalImage.color = hoverColor;
-        
+        if (IsOccupied)
+        {
+            normalImage.color = conflictColor;
+
+            if (hoverSprite != null)
+            {
+                normalImage.sprite = hoverSprite;
+            }
+
+            return;
+        }
+
+        normalImage.color = validHoverColor;
+
         if (hoverSprite != null)
         {
             normalImage.sprite = hoverSprite;
@@ -73,20 +85,28 @@ public class GridSquare : MonoBehaviour
 
     public void RevertHoverState()
     {
-        if (IsOccupied || normalImage == null) return;
+        if (normalImage == null) return;
+
+        if (IsOccupied)
+        {
+            normalImage.color = Color.white;
+            if (occupiedBlockSprite != null)
+            {
+                normalImage.sprite = occupiedBlockSprite;
+            }
+            return;
+        }
 
         normalImage.color = Color.white;
-        
         if (emptyBackgroundSprite != null)
         {
             normalImage.sprite = emptyBackgroundSprite;
         }
     }
-
     public void PlaceShapeBlock()
     {
         IsOccupied = true;
-        
+
         if (normalImage != null)
         {
             normalImage.color = Color.white;
@@ -95,14 +115,14 @@ public class GridSquare : MonoBehaviour
                 normalImage.sprite = occupiedBlockSprite;
             }
         }
-        
+
         Debug.Log($"[GridSquare] [{gameObject.name}] Sprite updated to occupied texture asset.");
     }
 
     public void ClearOccupiedState()
     {
         IsOccupied = false;
-        
+
         if (normalImage != null)
         {
             normalImage.color = Color.white;
