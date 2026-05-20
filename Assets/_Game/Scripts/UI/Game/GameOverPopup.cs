@@ -1,10 +1,44 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameOverPopup : MonoBehaviour
 {
     // ============ VARIABLES ============
+    [Header("Scene Management")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
-    
+
+    [Header("UI References")]
+    [SerializeField] private TMPro.TextMeshProUGUI finalScoreText;
+    [SerializeField] private Image highScoreImage;
+
+    [Header("Sprites")]
+    [SerializeField] private Sprite newHighScoreSprite;
+    [SerializeField] private Sprite gameOverSprite;
+
+    private ScoreManager scoreManager;
+
+    void Awake()
+    {
+        scoreManager = Object.FindFirstObjectByType<ScoreManager>();
+
+    }
+
+    void OnEnable()
+    {
+        if (finalScoreText != null && scoreManager != null)
+        {
+            finalScoreText.text = $"{scoreManager.CurrentScore}";
+        }
+    }
+
+    public void SetHighScoreStatus(bool isNewHighScore)
+    {
+        if (highScoreImage != null)
+        {
+            highScoreImage.sprite = isNewHighScore ? newHighScoreSprite : gameOverSprite;
+        }
+    }
+
     public void RetryGame()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(

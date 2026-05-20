@@ -17,7 +17,6 @@ public class ScoreManager : MonoBehaviour
 
     public int CurrentScore => currentScore;
 
-
     // ============ UNITY EVENTS ============
 
     void Awake()

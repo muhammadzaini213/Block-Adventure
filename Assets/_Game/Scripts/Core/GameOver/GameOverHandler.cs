@@ -7,6 +7,15 @@ public class GameOverHandler : MonoBehaviour
     [Header("UI References")]
     [Tooltip("The root GameObject of the game over screen panel to activate when the game ends.")]
     [SerializeField] private GameObject gameOverPanel;
+    private ScoreManager scoreManager;
+    private HighScoreManager highScoreManager;
+
+    // ============ UNITY EVENTS ============
+    void Awake()
+    {
+        scoreManager = Object.FindFirstObjectByType<ScoreManager>();
+        highScoreManager = Object.FindFirstObjectByType<HighScoreManager>();
+    }
 
     // ============ PUBLIC API ============
 
@@ -16,6 +25,8 @@ public class GameOverHandler : MonoBehaviour
         {
             gameOverPanel.SetActive(true);
         }
+        
+        highScoreManager.TryUpdateHighScore(scoreManager.CurrentScore);
 
         Debug.Log("[GameOverHandler] Game over screen displayed.");
     }
