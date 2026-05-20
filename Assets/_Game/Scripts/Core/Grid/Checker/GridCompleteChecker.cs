@@ -5,11 +5,11 @@ public class GridCompleteChecker : MonoBehaviour
 {
     // ============ VARIABLES ============
 
-    private Grid               grid;
-    private GridLineDetector   lineDetector;
+    private Grid grid;
+    private GridLineDetector lineDetector;
     private GridIndexCollector indexCollector;
-    private GridClearBlink     clearBlinkHandler;
-    private ScoreManager       scoreManager;
+    private GridClearBlink clearBlinkHandler;
+    private ScoreManager scoreManager;
 
     // ============ UNITY EVENTS ============
 
@@ -21,10 +21,10 @@ public class GridCompleteChecker : MonoBehaviour
             Debug.LogWarning("GridCompleteChecker: Grid component not found on the same GameObject.");
         }
 
-        lineDetector      = new GridLineDetector();
-        indexCollector    = new GridIndexCollector();
+        lineDetector = new GridLineDetector();
+        indexCollector = new GridIndexCollector();
         clearBlinkHandler = new GridClearBlink();
-        scoreManager      = Object.FindFirstObjectByType<ScoreManager>();
+        scoreManager = Object.FindFirstObjectByType<ScoreManager>();
 
         if (scoreManager == null)
         {
@@ -46,9 +46,9 @@ public class GridCompleteChecker : MonoBehaviour
     {
         if (grid == null) return;
 
-        List<int> completedRows    = lineDetector.GetCompletedRows(grid);
+        List<int> completedRows = lineDetector.GetCompletedRows(grid);
         List<int> completedColumns = lineDetector.GetCompletedColumns(grid);
-        List<int> completedBoxes   = lineDetector.GetCompletedBoxes(grid);
+        List<int> completedBoxes = lineDetector.GetCompletedBoxes(grid);
 
         if (completedRows.Count == 0 && completedColumns.Count == 0 && completedBoxes.Count == 0)
         {

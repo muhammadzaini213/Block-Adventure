@@ -162,6 +162,7 @@ GameObject:
   - component: {fileID: 7604468348232021478}
   - component: {fileID: -7171800142159881679}
   - component: {fileID: -7910772576322114172}
+  - component: {fileID: 1828487009155283713}
   m_Layer: 5
   m_Name: Shape
   m_TagString: Untagged
@@ -203,7 +204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiPrefab: {fileID: 5436919776708397862, guid: 3a56a0901f9fd9fe790140f2febb7c01, type: 3}
-  shapeData: {fileID: 11400000, guid: 6283c0075847eb3aaad21808b31b716c, type: 2}
+  shapeData: {fileID: 11400000, guid: 5a045420492b63db98d23f296a119c35, type: 2}
 --- !u!114 &-7171800142159881679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,8 +217,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5a4c12fe66dec508ac5fdc25a5bb4c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  validHoverColor: {r: 0, g: 1, b: 0, a: 1}
-  placedBlockSprite: {fileID: 0}
+  shapeValidColor: {r: 1, g: 1, b: 1, a: 1}
+  shapeInvalidColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &-7910772576322114172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,3 +232,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetCanvas: {fileID: 0}
+--- !u!114 &1828487009155283713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8565872658723022453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4e1d4e843315cf1be6609317914f2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

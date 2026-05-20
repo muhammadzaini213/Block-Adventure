@@ -23,7 +23,6 @@ public class GridSquare : MonoBehaviour
 
     public Image NormalImage => normalImage;
     public bool IsOccupied { get; private set; }
-
     // ============ UNITY EVENTS ============
 
     void Start()
