@@ -598,7 +598,7 @@ GameObject:
   - component: {fileID: 529451830}
   - component: {fileID: 529451829}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Exit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -666,7 +666,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 529451830}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1759438547}
+        m_TargetAssemblyTypeName: ExitGame, Assembly-CSharp
+        m_MethodName: OnBackToMainMenuButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &529451830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1503,6 +1515,7 @@ GameObject:
   - component: {fileID: 1759438545}
   - component: {fileID: 1759438544}
   - component: {fileID: 1759438543}
+  - component: {fileID: 1759438547}
   m_Layer: 5
   m_Name: ====== UI ======
   m_TagString: Untagged
@@ -1597,6 +1610,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1759438547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759438542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2356f9af103cf78d5a33e5086a9b55f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuSceneName: MainMenu
 --- !u!1 &1947178789
 GameObject:
   m_ObjectHideFlags: 0
@@ -1708,7 +1734,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c9905d74bf1b401ebb5219a15d74604, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grid: {fileID: 0}
   clearDelay: 0.15
 --- !u!1001 &2022967269
 PrefabInstance:
