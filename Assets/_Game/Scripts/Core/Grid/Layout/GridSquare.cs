@@ -15,9 +15,7 @@ public class GridSquare : MonoBehaviour
 
     [Tooltip("The preview texture sprite used when a shape is hovering over this slot.")]
     [SerializeField] private Sprite hoverSprite;
-
-    [Tooltip("The graphic texture sprite swapped in when a block is successfully placed here.")]
-    [SerializeField] private Sprite occupiedBlockSprite;
+    private Sprite occupiedBlockSprite;
 
     // ============ PUBLIC PROPERTIES ============
 
@@ -102,9 +100,10 @@ public class GridSquare : MonoBehaviour
             normalImage.sprite = emptyBackgroundSprite;
         }
     }
-    public void PlaceShapeBlock()
+    public void PlaceShapeBlock(Sprite blockSprite)
     {
         IsOccupied = true;
+        occupiedBlockSprite = blockSprite;
 
         if (normalImage != null)
         {

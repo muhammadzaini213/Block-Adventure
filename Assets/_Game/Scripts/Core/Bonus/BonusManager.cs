@@ -11,6 +11,7 @@ public class BonusManager : MonoBehaviour
     [Range(0, 100)]
     private int bonucChangePercentage = 20;
     private int currentColorIndex = 0;
+    public Sprite currentBonusColorSprite { get; private set; }
 
     private BlockOptionColorChanger blockOptionColorChanger;
     [SerializeField] private BonusPopupUI bonusPopupUI;
@@ -34,6 +35,7 @@ public class BonusManager : MonoBehaviour
         {
             Debug.LogWarning("BonusManager: BonusColorData is not assigned!", this);
         }
+        CycleBonusColor();
     }
 
     private void Update()
@@ -53,6 +55,7 @@ public class BonusManager : MonoBehaviour
     {
         int random = Random.Range(0, bonusColorData.bonusColorEnums.Length);
         currentColorIndex = random;
+        currentBonusColorSprite = bonusColorData.bonusColorEnums[currentColorIndex].color;
 
         int change = Random.Range(0, 100);
 
