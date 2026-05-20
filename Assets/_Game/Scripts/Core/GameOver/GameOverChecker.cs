@@ -45,7 +45,6 @@ public class GameOverChecker : MonoBehaviour
 
         List<ShapeData> availableShapes = blockOptionManager.GetAvailableShapes();
 
-        // Tidak ada shape aktif berarti semua slot kosong, belum saatnya cek game over.
         if (availableShapes.Count == 0) return;
 
         bool isGameOver = detector.HasAnyValidPlacementForAll(grid, availableShapes);

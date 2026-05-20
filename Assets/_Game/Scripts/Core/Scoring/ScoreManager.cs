@@ -9,10 +9,13 @@ public class ScoreManager : MonoBehaviour
     [Tooltip("ScriptableObject containing all point values and multiplier settings.")]
     [SerializeField] private ScoreConfig scoreConfig;
 
+    private HighScoreManager highScoreManager;
     private ScoreCalculator calculator;
     private int currentScore;
 
     private ScoreUI scoreUI;
+    private HighScoreUI highScoreUI;
+
     // ============ PUBLIC PROPERTIES ============
 
     public int CurrentScore => currentScore;
@@ -27,6 +30,9 @@ public class ScoreManager : MonoBehaviour
             return;
         }
         scoreUI = Object.FindFirstObjectByType<ScoreUI>();
+        highScoreUI = Object.FindFirstObjectByType<HighScoreUI>(); 
+
+        highScoreManager = Object.FindFirstObjectByType<HighScoreManager>();
 
         calculator = new ScoreCalculator();
         currentScore = 0;
@@ -67,6 +73,7 @@ public class ScoreManager : MonoBehaviour
     private void AddScore(int amount)
     {
         currentScore += amount;
+        highScoreUI?.UpdateSlider(currentScore, highScoreManager.HighScore);
         scoreUI?.OnScoreGained(amount);
     }
 }
