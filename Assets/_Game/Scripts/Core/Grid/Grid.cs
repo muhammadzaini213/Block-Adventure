@@ -29,6 +29,8 @@ public class Grid : MonoBehaviour
     // ============ PUBLIC PROPERTIES ============
 
     public IReadOnlyList<GameObject> GridSquares => _gridSquares;
+    public int Columns => columns;
+    public int Rows => rows;
 
     // ============ UNITY EVENTS ============
 
@@ -60,7 +62,7 @@ public class Grid : MonoBehaviour
             for (var column = 0; column < columns; ++column)
             {
                 GameObject spawnedSquare = Instantiate(gridSquare, this.transform) as GameObject;
-                
+
                 GridSquare squareComponent = spawnedSquare.GetComponent<GridSquare>();
                 if (squareComponent != null)
                 {
@@ -134,4 +136,5 @@ public class Grid : MonoBehaviour
             column_number++;
         }
     }
+
 }
