@@ -54,8 +54,6 @@ public class Grid : MonoBehaviour
 
     private void SpawnGridSquares()
     {
-        int square_index = 0;
-
         for (var row = 0; row < rows; ++row)
         {
             for (var column = 0; column < columns; ++column)
@@ -65,11 +63,14 @@ public class Grid : MonoBehaviour
                 GridSquare squareComponent = spawnedSquare.GetComponent<GridSquare>();
                 if (squareComponent != null)
                 {
-                    squareComponent.SetImage(square_index % 2 == 0);
+                    int blockX = column / 3;
+                    int blockY = row / 3;
+                    bool useFirstColor = (blockX + blockY) % 2 == 0;
+
+                    squareComponent.SetImage(useFirstColor);
                 }
 
                 _gridSquares.Add(spawnedSquare);
-                square_index++;
             }
         }
     }
