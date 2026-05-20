@@ -33,7 +33,6 @@ public class Grid : MonoBehaviour
     public int Rows => rows;
 
     // ============ UNITY EVENTS ============
-
     void Start()
     {
         CreateGrid();

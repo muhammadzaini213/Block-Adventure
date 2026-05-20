@@ -6,15 +6,21 @@ public class GridCompleteChecker : MonoBehaviour
 {
     // ============ VARIABLES ============
 
-    [Header("Dependencies")]
-    [Tooltip("Reference to the Grid component that owns all spawned GridSquare cells.")]
-    [SerializeField] private Grid grid;
 
     [Header("Clear Settings")]
     [Tooltip("Delay in seconds before cleared squares visually disappear after a line completes.")]
     [SerializeField] private float clearDelay = 0.15f;
+    private Grid grid;
 
     // ============ UNITY EVENTS ============
+    void Awake()
+    {
+        grid = GetComponent<Grid>();
+        if (grid == null)
+        {
+            Debug.LogWarning("Cant find Grid reference for Shape. Make sure there's a GameObject with tag 'Grid' and a Grid component in the scene.");
+        }
+    }
 
     void Start()
     {
@@ -30,7 +36,7 @@ public class GridCompleteChecker : MonoBehaviour
     {
         if (grid == null) return;
 
-        List<int> completedRows    = GetCompletedRows();
+        List<int> completedRows = GetCompletedRows();
         List<int> completedColumns = GetCompletedColumns();
 
         if (completedRows.Count == 0 && completedColumns.Count == 0) return;
@@ -47,7 +53,7 @@ public class GridCompleteChecker : MonoBehaviour
         List<int> completedRows = new List<int>();
         IReadOnlyList<GameObject> squares = grid.GridSquares;
         int columns = grid.Columns;
-        int rows    = grid.Rows;
+        int rows = grid.Rows;
 
         for (int row = 0; row < rows; row++)
         {
@@ -80,7 +86,7 @@ public class GridCompleteChecker : MonoBehaviour
         List<int> completedColumns = new List<int>();
         IReadOnlyList<GameObject> squares = grid.GridSquares;
         int columns = grid.Columns;
-        int rows    = grid.Rows;
+        int rows = grid.Rows;
 
         for (int col = 0; col < columns; col++)
         {
@@ -114,7 +120,7 @@ public class GridCompleteChecker : MonoBehaviour
     {
         HashSet<int> indices = new HashSet<int>();
         int columns = grid.Columns;
-        int rows    = grid.Rows;
+        int rows = grid.Rows;
 
         foreach (int row in completedRows)
         {

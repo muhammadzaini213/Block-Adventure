@@ -7,10 +7,10 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndD
     // ============ VARIABLES ============
 
     [Header("UI Drag Settings")]
-    [SerializeField] 
+    [SerializeField]
     [Tooltip("The canvas hosting this UI element. If left blank, the script will automatically find it in the parent hierarchy.")]
     private Canvas targetCanvas;
-
+    private GridCompleteChecker grid;
     private RectTransform rectTransform;
 
     public bool IsDragging { get; private set; }
@@ -25,6 +25,13 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndD
         {
             targetCanvas = GetComponentInParent<Canvas>();
         }
+
+        grid = GameObject.FindGameObjectWithTag("Grid")?.GetComponent<GridCompleteChecker>();
+        if (grid == null)
+        {
+            Debug.LogWarning("Cant find GridCompleteChecker reference for Shape. Make sure there's a GameObject with tag 'Grid' and a GridCompleteChecker component in the scene.");
+        }
+
     }
 
     // ============ INTERACTIVE UI LOGIC ============
@@ -45,6 +52,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IEndD
     public void OnEndDrag(PointerEventData eventData)
     {
         IsDragging = false;
+        grid.RunLineCheck();
         Debug.Log($"[Draggable] [{gameObject.name}] Was dropped at screen position {eventData.position}");
     }
 }
