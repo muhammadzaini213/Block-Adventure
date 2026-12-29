@@ -107,12 +107,6 @@ Block-Adventure/
 └── VERSION                  # Current version
 ```
 
-> Lighting bake (Tes 2) is not included — Unity's baking pipeline had a compatibility issue on Linux.
-
-## License
-
-No license file is included. The game art comes from the asset pack supplied with the skill test and belongs to its owner.
-
 ## Connect
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-fed001?style=for-the-badge&logo=google-chrome&logoColor=1a1a00)](https://zaini.web.id/)
