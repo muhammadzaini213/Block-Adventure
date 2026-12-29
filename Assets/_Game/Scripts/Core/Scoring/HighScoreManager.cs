@@ -6,7 +6,6 @@ public class HighScoreManager : MonoBehaviour
 
     private int highScore;
     private HighScoreUI highScoreUI;
-    private GameOverPopup gameOverPopup;
 
     // ============ PUBLIC PROPERTIES ============
 
@@ -17,21 +16,19 @@ public class HighScoreManager : MonoBehaviour
     void Awake()
     {
         highScoreUI = Object.FindFirstObjectByType<HighScoreUI>();
-        gameOverPopup = Object.FindFirstObjectByType<GameOverPopup>();
         LoadHighScore();
     }
 
     // ============ PUBLIC API ============
 
-    public void TryUpdateHighScore(int newScore)
+    public bool TryUpdateHighScore(int newScore)
     {
-        if (newScore > highScore)
-        {
-            highScore = newScore;
-            SaveHighScore();
-            gameOverPopup?.SetHighScoreStatus(true);
-            Debug.Log($"[HighScoreManager] New high score: {highScore}");
-        }
+        if (newScore <= highScore) return false;
+
+        highScore = newScore;
+        SaveHighScore();
+        Debug.Log($"[HighScoreManager] New high score: {highScore}");
+        return true;
     }
 
     public void ResetHighScore()

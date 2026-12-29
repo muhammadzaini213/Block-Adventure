@@ -76,9 +76,7 @@ public class BlockOptionManager : MonoBehaviour
         }
 
         ShapeData chosenData = blockOptions[Random.Range(0, blockOptions.Length)];
-        shapeComp.CurrentShapeData = chosenData;
-
-        slot.SpawnShape(shapeComp);
+        slot.SpawnShape(shapeComp, chosenData);
     }
 
     public List<ShapeData> GetAvailableShapes()
@@ -87,13 +85,11 @@ public class BlockOptionManager : MonoBehaviour
 
         foreach (BlockOptionSlot slot in blockOptionSlots)
         {
-            if (slot != null && slot.transform.childCount > 0)
+            // Read the slot's current shape, not its first child: a shape that was
+            // just placed stays in the hierarchy until the end of the frame.
+            if (slot != null && slot.ContainedShape != null && slot.ContainedShape.CurrentShapeData != null)
             {
-                Shape shapeComp = slot.GetComponentInChildren<Shape>();
-                if (shapeComp != null && shapeComp.CurrentShapeData != null)
-                {
-                    available.Add(shapeComp.CurrentShapeData);
-                }
+                available.Add(slot.ContainedShape.CurrentShapeData);
             }
         }
 

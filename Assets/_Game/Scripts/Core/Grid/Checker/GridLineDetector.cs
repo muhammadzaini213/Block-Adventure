@@ -3,6 +3,15 @@ using UnityEngine;
 
 public class GridLineDetector
 {
+    // Squares that are already scored and still blinking. A line only counts
+    // when it contains at least one square outside this set.
+    private readonly HashSet<int> pendingSquares;
+
+    public GridLineDetector(HashSet<int> pendingSquares)
+    {
+        this.pendingSquares = pendingSquares;
+    }
+
     // ============ LOGIC ============
 
     public List<int> GetCompletedRows(Grid grid)
@@ -15,14 +24,16 @@ public class GridLineDetector
         for (int row = 0; row < rows; row++)
         {
             bool rowComplete = true;
+            bool hasNewSquare = false;
 
             for (int col = 0; col < columns; col++)
             {
                 GridSquare square = squares[row * columns + col].GetComponent<GridSquare>();
                 if (square == null || !square.IsOccupied) { rowComplete = false; break; }
+                if (!pendingSquares.Contains(row * columns + col)) hasNewSquare = true;
             }
 
-            if (rowComplete)
+            if (rowComplete && hasNewSquare)
             {
                 completedRows.Add(row);
                 Debug.Log($"[GridLineDetector] Row {row} is fully complete.");
@@ -42,14 +53,16 @@ public class GridLineDetector
         for (int col = 0; col < columns; col++)
         {
             bool columnComplete = true;
+            bool hasNewSquare = false;
 
             for (int row = 0; row < rows; row++)
             {
                 GridSquare square = squares[row * columns + col].GetComponent<GridSquare>();
                 if (square == null || !square.IsOccupied) { columnComplete = false; break; }
+                if (!pendingSquares.Contains(row * columns + col)) hasNewSquare = true;
             }
 
-            if (columnComplete)
+            if (columnComplete && hasNewSquare)
             {
                 completedColumns.Add(col);
                 Debug.Log($"[GridLineDetector] Column {col} is fully complete.");
@@ -70,6 +83,7 @@ public class GridLineDetector
             for (int boxCol = 0; boxCol < 3; boxCol++)
             {
                 bool boxComplete = true;
+                bool hasNewSquare = false;
 
                 for (int localRow = 0; localRow < 3; localRow++)
                 {
@@ -79,12 +93,13 @@ public class GridLineDetector
                         GridSquare square = squares[index].GetComponent<GridSquare>();
 
                         if (square == null || !square.IsOccupied) { boxComplete = false; break; }
+                        if (!pendingSquares.Contains(index)) hasNewSquare = true;
                     }
 
                     if (!boxComplete) break;
                 }
 
-                if (boxComplete)
+                if (boxComplete && hasNewSquare)
                 {
                     int boxIndex = boxRow * 3 + boxCol;
                     completedBoxes.Add(boxIndex);

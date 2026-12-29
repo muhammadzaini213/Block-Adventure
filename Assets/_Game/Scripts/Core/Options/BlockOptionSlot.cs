@@ -6,6 +6,8 @@ public class BlockOptionSlot : MonoBehaviour
     // ============ VARIABLES ============
     private Shape containedShape;
 
+    public Shape ContainedShape => containedShape;
+
     // ============ UNITY EVENTS ============
 
     private void Start()
@@ -18,7 +20,7 @@ public class BlockOptionSlot : MonoBehaviour
 
     // ============ LOGIC ============
 
-    public void SpawnShape(Shape shapePrefab)
+    public void SpawnShape(Shape shapePrefab, ShapeData shapeData)
     {
         if (shapePrefab == null)
         {
@@ -32,6 +34,7 @@ public class BlockOptionSlot : MonoBehaviour
         }
 
         containedShape = Instantiate(shapePrefab, transform);
+        containedShape.CurrentShapeData = shapeData;
         AlignShapeToCenter();
     }
 

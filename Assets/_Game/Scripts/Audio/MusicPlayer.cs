@@ -32,11 +32,11 @@ public class MusicPlayer : MonoBehaviour
             return;
         }
 
+        LoadVolume();
     }
 
     void Start()
     {
-        LoadVolume();
         OnReady?.Invoke();
     }
 
@@ -60,8 +60,6 @@ public class MusicPlayer : MonoBehaviour
 
     private IEnumerator PlayWithFadeIn(float duration)
     {
-        float targetVolume = _targetMusicVolume * _currentRelativeVolume;
-
         _musicSource.volume = 0f;
         _musicSource.Play();
 
@@ -69,11 +67,11 @@ public class MusicPlayer : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            _musicSource.volume = Mathf.Lerp(0f, targetVolume, elapsed / duration);
+            _musicSource.volume = Mathf.Lerp(0f, _targetMusicVolume * _currentRelativeVolume, elapsed / duration);
             yield return null;
         }
 
-        _musicSource.volume = targetVolume;
+        _musicSource.volume = _targetMusicVolume * _currentRelativeVolume;
         _fadeCoroutine = null;
     }
 

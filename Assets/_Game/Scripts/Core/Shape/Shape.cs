@@ -131,6 +131,12 @@ public class Shape : MonoBehaviour
                     GameObject spawnedUI = Instantiate(uiPrefab, transform);
                     spawnedUI.name = $"UI_Block_R{r}_C{c}";
 
+                    Image blockImage = spawnedUI.GetComponentInChildren<Image>();
+                    if (blockImage != null && shapeColorSprite != null)
+                    {
+                        blockImage.sprite = shapeColorSprite;
+                    }
+
                     RectTransform childRect = spawnedUI.GetComponent<RectTransform>();
                     if (childRect != null)
                     {

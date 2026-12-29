@@ -1,0 +1,100 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["**.md"]
+  pull_request:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  version:
+    name: Version check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Unity settings match VERSION
+        run: python3 scripts/version.py check
+
+      - name: Tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          expected="$(python3 scripts/version.py tag)"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match VERSION. Expected $expected."
+            exit 1
+          fi
+
+  build:
+    name: APK ${{ matrix.arch }}
+    needs: version
+    # Pull requests from forks cannot read the Unity license secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [armv7, arm64]
+    steps:
+      - uses: actions/checkout@v7
+
+      # The Unity Android image is large and does not fit next to the preinstalled tools.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/cache@v6
+        with:
+          path: Library
+          key: Library-Android-${{ matrix.arch }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-${{ matrix.arch }}-
+
+      - name: Build APK
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildName: BlockAdventure-${{ matrix.arch }}
+          buildMethod: AndroidBuild.BuildFromCommandLine
+          customParameters: -arch ${{ matrix.arch }}
+          # The version comes from ProjectSettings, which scripts/version.py keeps in sync with VERSION.
+          versioning: None
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BlockAdventure-${{ matrix.arch }}
+          path: build/Android/*.apk
+          if-no-files-found: error
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: apk
+          merge-multiple: true
+
+      - name: Publish both APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" apk/*.apk --verify-tag --generate-notes

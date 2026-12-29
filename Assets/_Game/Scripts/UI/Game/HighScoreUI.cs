@@ -25,7 +25,7 @@ public class HighScoreUI : MonoBehaviour
 
     public void UpdateSlider(int value, int maxValue)
     {
-        slider.maxValue = maxValue;
+        slider.maxValue = Mathf.Max(1, maxValue);
         slider.value = value;
     }
 }

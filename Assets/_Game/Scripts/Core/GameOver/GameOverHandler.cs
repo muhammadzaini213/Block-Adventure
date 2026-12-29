@@ -21,12 +21,13 @@ public class GameOverHandler : MonoBehaviour
 
     public void TriggerGameOver()
     {
+        bool isNewHighScore = highScoreManager.TryUpdateHighScore(scoreManager.CurrentScore);
+
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(true);
+            gameOverPanel.GetComponentInChildren<GameOverPopup>(true)?.SetHighScoreStatus(isNewHighScore);
         }
-        
-        highScoreManager.TryUpdateHighScore(scoreManager.CurrentScore);
 
         Debug.Log("[GameOverHandler] Game over screen displayed.");
     }
