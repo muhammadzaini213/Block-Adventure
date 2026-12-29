@@ -1,71 +1,107 @@
+<div align="left">
+
 # Block Adventure
 
-A puzzle game where you arrange blocks on a grid to score points. Built with Unity as part of a skill test submission.
+**A 9×9 block puzzle for Android — drag, drop, clear lines, and chase the bonus color.**
 
----
+![Unity](https://img.shields.io/badge/Unity_2022.3-fed001?style=for-the-badge&logo=unity&logoColor=1a1a00)
+![C#](https://img.shields.io/badge/C%23-2d2d2d?style=for-the-badge&logo=dotnet&logoColor=fed001)
+![Android](https://img.shields.io/badge/Android-fed001?style=for-the-badge&logo=android&logoColor=1a1a00)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2d2d2d?style=for-the-badge&logo=githubactions&logoColor=fed001)
 
-## 🎮 How to Play
+</div>
 
-- **Drag** blocks from the block slot panel
-- **Drop** them onto the 9×9 grid
-- Score points by completing a **full vertical line** or a **3×3 area** on the mother grid
-- Use the **bonus system** to clear same-colored blocks and rack up extra points
-- Beat your **high score**!
+## Preview
 
-### Controls
+<p align="center">
+  <img src="docs/preview-game.png" width="48%" alt="Placing blocks on the 9×9 grid">
+  <img src="docs/preview-best-score.png" width="48%" alt="New best score popup">
+</p>
+
+> Built as a Unity skill test submission.
+
+## Features
+
+- **Three ways to clear:** complete a full row, a full column, or a 3×3 area — clearing several at once raises the multiplier.
+- **Bonus color:** each clear rolls a new color, and every placed block of that color is cleared for extra points.
+- **Placement preview:** squares turn green where a shape fits and red where it does not.
+- **Best score:** the highest score is saved on the device and shown with its own popup.
+- **Separate audio switches:** music and sound effects turn off independently, and both settings are remembered.
+
+## Installation
+
+Download an APK from [Releases](https://github.com/muhammadzaini213/Block-Adventure/releases), or build one from source with Unity 2022.3.62f3.
+
+```bash
+# 1. Get the project
+git clone https://github.com/muhammadzaini213/Block-Adventure.git
+
+# 2. Open the folder in Unity Hub with the Android module installed
+
+# 3. Build an APK from the menu: Build > Android > ARM64 APK
+#    The file is written to Builds/
+```
+
+| APK | Architecture | Devices |
+|---|---|---|
+| `BlockAdventure-arm64.apk` | arm64-v8a | Most current phones |
+| `BlockAdventure-armv7.apk` | armeabi-v7a | Older 32-bit phones |
+
+## Usage
+
 | Action | Input |
 |---|---|
-| Place block | Drag & Drop (touch / mouse) |
-| Toggle audio | Button on UI |
+| Place a block | Drag it from the panel and drop it on the grid |
+| Toggle music or sound effects | Tap the switch at the top |
+| Return to the menu | Tap the back arrow |
 
----
+> The game ends when none of the three shapes in the panel fits on the grid.
 
-## ✨ Features
+## Automated builds
 
-### Core Gameplay
-- 9×9 mother grid with line and area clear mechanics
-- Block slot system with drag-and-drop placement
-- Scoring system with high score tracking
+`.github/workflows/android.yml` builds both APKs on GitHub Actions.
 
-### Bonus System
-- Gacha-style bonus mechanic
-- Clears same-colored blocks from the grid
-- Awards bonus points on activation
-
-### Game Feel & Polish
-- Grid flash feedback when points are scored
-- Background music with on/off toggle
-- SFX with on/off toggle
-- Audio managed via reusable Singleton AudioManager
-
-### Architecture
-- Clean, modular codebase, not a direct tutorial copy
-- Singleton pattern for audio management
-- Designed for maintainability and extensibility
-
----
-
-## 📦 Build
-
-| Platform | File |
+| Trigger | Result |
 |---|---|
-| Android | `BlockAdventure.apk` |
+| Push to `main`, pull request, manual run | Both APKs as run artifacts |
+| Push a `v*` tag | Both APKs in a GitHub release |
 
----
+| Secret | Content |
+|---|---|
+| `UNITY_LICENSE` | Contents of `Unity_lic.ulf` |
+| `UNITY_EMAIL` | Unity account email |
+| `UNITY_PASSWORD` | Unity account password |
 
-## 🛠 Tech Stack
+> Add the three secrets under Settings > Secrets and variables > Actions before the first run.
 
-- Unity (2D)
-- C#
-- Audio: OGG (music) / WAV (SFX)
+## Project structure
 
----
+```
+Block-Adventure/
+├── .github/workflows/       # Android build for armv7 and arm64
+├── Assets/
+│   ├── Editor/
+│   │   ├── Build/           # APK build script and menu
+│   │   └── Shape/           # Inspector for drawing shapes
+│   └── _Game/
+│       ├── Prefabs/         # Grid square, shapes, popups
+│       ├── Scenes/          # MainMenu and GameScene
+│       ├── ScriptableObjects/  # Shapes, bonus colors, score config
+│       └── Scripts/
+│           ├── Audio/       # Music and sound effect players
+│           ├── Core/        # Grid, shapes, bonus, scoring, game over
+│           └── UI/          # Menus, score display, popups
+└── docs/                    # README images
+```
 
-## 📝 Notes
+> Lighting bake (Tes 2) is not included — Unity's baking pipeline had a compatibility issue on Linux.
 
-- Lighting bake (Tes 2) skipped due to Linux platform compatibility issue with Unity's baking pipeline
-- All core and additional features from Tes 1 are fully implemented and tested on Android
+## License
 
----
+No license file is included. The game art comes from the asset pack supplied with the skill test and belongs to its owner.
 
-*Submitted by: [Muhammad Zaini]*
+## Connect
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-fed001?style=for-the-badge&logo=google-chrome&logoColor=1a1a00)](https://zaini.web.id/)
+[![Itch.io](https://img.shields.io/badge/ITCH.IO-2d2d2d?style=for-the-badge&logo=itch.io&logoColor=fed001)](https://lordzaini.itch.io/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-fed001?style=for-the-badge&logoColor=1a1a00)](https://www.linkedin.com/in/muhammad-zaini-a8582b306)
