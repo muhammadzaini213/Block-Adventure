@@ -64,15 +64,26 @@ git clone https://github.com/muhammadzaini213/Block-Adventure.git
 | Trigger | Result |
 |---|---|
 | Push to `main`, pull request, manual run | Both APKs as run artifacts |
-| Push a `v*` tag | Both APKs in a GitHub release |
+| Push the tag that matches `VERSION` | Both APKs in a GitHub release |
 
 | Secret | Content |
 |---|---|
-| `UNITY_LICENSE` | Contents of `Unity_lic.ulf` |
 | `UNITY_EMAIL` | Unity account email |
 | `UNITY_PASSWORD` | Unity account password |
 
-> Add the three secrets under Settings > Secrets and variables > Actions before the first run.
+> Add both secrets under Settings > Secrets and variables > Actions before the first run.
+
+## Versioning
+
+`VERSION` holds the version as `MAJOR.MINOR.PATCH+BUILD_COUNT`. The script copies it into the Unity project settings.
+
+```bash
+python3 scripts/version.py bump patch  # 1. Bug fix: patch, new feature: minor, breaking change: major
+python3 scripts/version.py check       # 2. Confirm the Unity settings match VERSION
+python3 scripts/version.py tag         # 3. Print the tag to use for the release
+```
+
+> The build count never resets — Android uses it as the version code. A release tag must match `VERSION`, or the build stops.
 
 ## Project structure
 
@@ -91,7 +102,9 @@ Block-Adventure/
 │           ├── Audio/       # Music and sound effect players
 │           ├── Core/        # Grid, shapes, bonus, scoring, game over
 │           └── UI/          # Menus, score display, popups
-└── docs/                    # README images
+├── docs/                    # README images
+├── scripts/version.py       # Version tool
+└── VERSION                  # Current version
 ```
 
 > Lighting bake (Tes 2) is not included — Unity's baking pipeline had a compatibility issue on Linux.
