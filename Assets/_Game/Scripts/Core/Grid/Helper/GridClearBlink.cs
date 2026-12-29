@@ -42,7 +42,6 @@ public class GridClearBlink
         }
 
         onCompleted?.Invoke();
-        // BonusManager.Instance?.CycleBonusColor();
     }
 
     // ============ LOGIC ============

@@ -16,6 +16,7 @@ public class GridSquare : MonoBehaviour
     [Tooltip("The preview texture sprite used when a shape is hovering over this slot.")]
     [SerializeField] private Sprite hoverSprite;
     private Sprite occupiedBlockSprite;
+    private Color emptyColor = Color.white;
     public int currentBonusColorIndex;
 
     // ============ PUBLIC PROPERTIES ============
@@ -38,7 +39,8 @@ public class GridSquare : MonoBehaviour
             normalImage.sprite = emptyBackgroundSprite;
         }
 
-        normalImage.color = setFirstImage ? new Color(1f, 1f, 1f, 1f) : new Color(0.9f, 0.9f, 0.9f, 1f);
+        emptyColor = setFirstImage ? Color.white : new Color(0.9f, 0.9f, 0.9f, 1f);
+        normalImage.color = emptyColor;
     }
 
     public void SetSquareSize(Vector2 size, float scale)
@@ -90,7 +92,7 @@ public class GridSquare : MonoBehaviour
             return;
         }
 
-        normalImage.color = Color.white;
+        normalImage.color = emptyColor;
         if (emptyBackgroundSprite != null)
         {
             normalImage.sprite = emptyBackgroundSprite;
@@ -120,7 +122,7 @@ public class GridSquare : MonoBehaviour
 
         if (normalImage != null)
         {
-            normalImage.color = Color.white;
+            normalImage.color = emptyColor;
             if (emptyBackgroundSprite != null)
             {
                 normalImage.sprite = emptyBackgroundSprite;

@@ -16,12 +16,22 @@ public class SwitchUI : MonoBehaviour
 
     private bool isOn = true;
 
+    private void Start()
+    {
+        // Show the saved setting, so the switch matches what the player hears.
+        float volume = switchType == SwitchType.SFX
+            ? SfxPlayer.Instance.GetSfxVolume()
+            : MusicPlayer.Instance.GetMusicVolume();
+
+        isOn = volume > 0f;
+        UpdateSwitchPosition();
+    }
+
     public void Toggle()
     {
         isOn = !isOn;
 
-        if (switchImage != null)
-            switchImage.rectTransform.anchoredPosition = isOn ? onPos.anchoredPosition : offPos.anchoredPosition;
+        UpdateSwitchPosition();
 
         SfxPlayer.Instance.PlayUISfx(switchSound, switchVolume);
 
@@ -34,5 +44,11 @@ public class SwitchUI : MonoBehaviour
                 MusicPlayer.Instance.SetMusicVolume(isOn ? 1f : 0f);
                 break;
         }
+    }
+
+    private void UpdateSwitchPosition()
+    {
+        if (switchImage != null)
+            switchImage.rectTransform.anchoredPosition = isOn ? onPos.anchoredPosition : offPos.anchoredPosition;
     }
 }

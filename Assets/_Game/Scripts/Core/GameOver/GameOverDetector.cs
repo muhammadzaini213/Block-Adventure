@@ -63,7 +63,7 @@ public class GameOverDetector
         return true;
     }
 
-    public bool HasAnyValidPlacementForAll(Grid grid, List<ShapeData> availableShapes)
+    public bool HasNoValidPlacement(Grid grid, List<ShapeData> availableShapes)
     {
         foreach (ShapeData shape in availableShapes)
         {
@@ -91,36 +91,5 @@ public class GameOverDetector
         }
 
         return cells;
-    }
-
-    private bool CanPlaceAtAnchor(Grid grid, List<Vector2Int> activeCells, int minCol, int minRow, int centerColOffset, int centerRowOffset, int anchorCol, int anchorRow)
-    {
-        int baseGridCol = anchorCol - centerColOffset;
-        int baseGridRow = anchorRow - centerRowOffset;
-
-        foreach (Vector2Int cell in activeCells)
-        {
-            int localColOffset = cell.x - minCol;
-            int localRowOffset = cell.y - minRow;
-
-            int targetCol = baseGridCol + localColOffset;
-            int targetRow = baseGridRow + localRowOffset;
-
-            if (targetCol < 0 || targetCol >= grid.Columns ||
-                targetRow < 0 || targetRow >= grid.Rows) return false;
-
-            int flatIndex = targetRow * grid.Columns + targetCol;
-
-            if (flatIndex < 0 || flatIndex >= grid.GridSquares.Count) return false;
-
-            int verifyCol = flatIndex % grid.Columns;
-            int verifyRow = flatIndex / grid.Columns;
-            if (verifyCol != targetCol || verifyRow != targetRow) return false;
-
-            GridSquare square = grid.GridSquares[flatIndex].GetComponent<GridSquare>();
-            if (square == null || square.IsOccupied) return false;
-        }
-
-        return true;
     }
 }

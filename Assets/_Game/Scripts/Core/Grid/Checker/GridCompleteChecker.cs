@@ -11,6 +11,8 @@ public class GridCompleteChecker : MonoBehaviour
     private GridClearBlink clearBlinkHandler;
     private ScoreManager scoreManager;
 
+    // Squares that are scored but still playing the clear animation.
+    private readonly HashSet<int> pendingSquares = new HashSet<int>();
 
     [Header("Audio")]
     [SerializeField] private AudioClip clearSound;
@@ -26,7 +28,7 @@ public class GridCompleteChecker : MonoBehaviour
             Debug.LogWarning("GridCompleteChecker: Grid component not found on the same GameObject.");
         }
 
-        lineDetector = new GridLineDetector();
+        lineDetector = new GridLineDetector(pendingSquares);
         indexCollector = new GridIndexCollector();
         clearBlinkHandler = new GridClearBlink();
         scoreManager = Object.FindFirstObjectByType<ScoreManager>();
@@ -57,19 +59,22 @@ public class GridCompleteChecker : MonoBehaviour
 
         if (completedRows.Count == 0 && completedColumns.Count == 0 && completedBoxes.Count == 0)
         {
-            onClearCompleted?.Invoke();
+            // While a clear is still playing, its squares look occupied.
+            // That clear runs the callback itself once the grid is up to date.
+            if (pendingSquares.Count == 0) onClearCompleted?.Invoke();
             return;
         }
 
         BonusManager.Instance?.CycleBonusColor();
 
         HashSet<int> squareIndicesToClear = indexCollector.Collect(grid, completedRows, completedColumns, completedBoxes);
+        squareIndicesToClear.ExceptWith(pendingSquares);
         HashSet<int> bonusSquares = lineDetector.GetBonusColorSquares(grid, BonusManager.Instance.currentColorIndex);
         int bonusCount = 0;
 
         foreach (int index in bonusSquares)
         {
-            if (squareIndicesToClear.Add(index))
+            if (!pendingSquares.Contains(index) && squareIndicesToClear.Add(index))
             {
                 bonusCount++;
             }
@@ -84,6 +89,11 @@ public class GridCompleteChecker : MonoBehaviour
         }
         SfxPlayer.Instance.PlayUISfx(clearSound, clearVolume);
 
-        StartCoroutine(clearBlinkHandler.ClearSquaresWithDelay(squareIndicesToClear, grid, onClearCompleted));
+        pendingSquares.UnionWith(squareIndicesToClear);
+        StartCoroutine(clearBlinkHandler.ClearSquaresWithDelay(squareIndicesToClear, grid, () =>
+        {
+            pendingSquares.ExceptWith(squareIndicesToClear);
+            if (pendingSquares.Count == 0) onClearCompleted?.Invoke();
+        }));
     }
 }

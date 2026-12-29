@@ -47,7 +47,7 @@ public class GameOverChecker : MonoBehaviour
 
         if (availableShapes.Count == 0) return;
 
-        bool isGameOver = detector.HasAnyValidPlacementForAll(grid, availableShapes);
+        bool isGameOver = detector.HasNoValidPlacement(grid, availableShapes);
 
         if (isGameOver)
         {

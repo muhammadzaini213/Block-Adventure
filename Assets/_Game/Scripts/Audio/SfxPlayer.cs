@@ -36,6 +36,8 @@ public class SfxPlayer : MonoBehaviour
             return;
         }
 
+        _sfxVolume = PlayerPrefs.GetFloat(SFX_VOLUME_KEY, 1f);
+
         _uiPool = CreatePool("UI", _uiPoolSize);
         _playerPool = CreatePool("Player", _playerPoolSize);
         _enemyPool = CreatePool("Enemy", _enemyPoolSize);
@@ -44,7 +46,6 @@ public class SfxPlayer : MonoBehaviour
 
     void Start()
     {
-        _sfxVolume = PlayerPrefs.GetFloat(SFX_VOLUME_KEY, 1f);
         OnReady?.Invoke();
     }
 

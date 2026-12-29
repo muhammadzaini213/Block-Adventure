@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class BonusManager : MonoBehaviour
@@ -38,13 +37,6 @@ public class BonusManager : MonoBehaviour
         FirstCycle();
     }
 
-    // UPDATE DIHAPUS (Atau dikosongkan) karena ApplyBonusColor 
-    // sekarang dipanggil secara event-driven (hanya saat dibutuhkan).
-    private void Update()
-    {
-        ApplyBonusColor();
-    }
-
     public void ApplyBonusColor()
     {
         if (blockOptionColorChanger == null || bonusColorData == null) return;
@@ -67,23 +59,17 @@ public class BonusManager : MonoBehaviour
     {
         if (bonusColorData == null || bonusColorData.bonusColorEnums.Length == 0) return;
 
-        int nextColorIndex = Random.Range(0, bonusColorData.bonusColorEnums.Length);
+        // The color only changes when the gacha roll succeeds.
+        if (Random.Range(0, 100) >= bonucChangePercentage) return;
 
-        int change = Random.Range(0, 100);
+        currentColorIndex = Random.Range(0, bonusColorData.bonusColorEnums.Length);
 
-        if (change < bonucChangePercentage)
+        if (bonusPopupUI != null)
         {
-            int gacha = Random.Range(0, bonusColorData.bonusColorEnums.Length);
-            nextColorIndex = gacha; 
-            
-            if (bonusPopupUI != null)
-            {
-                bonusPopupUI.gameObject.SetActive(true);
-                bonusPopupUI.SetBonusSprite(bonusColorData.bonusColorEnums[nextColorIndex].colorOption);
-            }
+            bonusPopupUI.gameObject.SetActive(true);
+            bonusPopupUI.SetBonusSprite(bonusColorData.bonusColorEnums[currentColorIndex].colorOption);
         }
 
-        currentColorIndex = nextColorIndex;
         currentBonusColorSprite = bonusColorData.bonusColorEnums[currentColorIndex].color;
 
         ApplyBonusColor();
